@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>American Options Pricing Console — Museum of Murillo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3"></script>
+<style>
+:root {
+  --amber:#ffaa00; --amber-dim:#7a4f00; --amber-dark:#1a0f00; --red:#ff3c00; --teal:#00e5ff; --green:#00ff88; --bg:#030201; --panel:#080502; --panel-2:#0d0803; --border:#2a1800;
+  --glow-amber:0 0 8px #ffaa00,0 0 24px #ffaa0050; --glow-teal:0 0 8px #00e5ff,0 0 20px #00e5ff40; --glow-red:0 0 8px #ff3c00,0 0 20px #ff3c0040;
+}
+*{margin:0;padding:0;box-sizing:border-box} html{scroll-behavior:smooth} body{background:var(--bg);color:var(--amber);font-family:'Share Tech Mono',monospace;min-height:100vh;overflow-x:hidden;cursor:crosshair}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.12) 3px,rgba(0,0,0,0.12) 4px);pointer-events:none;z-index:9999}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,0.75) 100%);pointer-events:none;z-index:9998}
+.noise{position:fixed;inset:0;opacity:.03;pointer-events:none;z-index:9997;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");background-size:256px}
+nav{position:sticky;top:0;left:0;right:0;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;border-bottom:1px solid var(--border);background:rgba(3,2,1,.95);backdrop-filter:blur(4px);z-index:1000}
+.nav-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:11px;letter-spacing:4px;color:var(--amber);text-shadow:var(--glow-amber)} .nav-links{display:flex;gap:28px;list-style:none} .nav-links a,.nav-links button{font-size:9px;letter-spacing:3px;color:var(--amber-dim);text-decoration:none;background:none;border:none;font-family:inherit;cursor:pointer} .nav-links a:hover,.nav-links button:hover{color:var(--amber);text-shadow:var(--glow-amber)}
+.nav-status{font-size:9px;letter-spacing:2px;color:var(--amber-dim);display:flex;align-items:center;gap:8px} .status-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:pulse 2s ease-in-out infinite}
+main{max-width:1400px;margin:0 auto;padding:32px 24px 80px;position:relative;z-index:2}
+.hero-panel{border:1px solid var(--border);background:linear-gradient(180deg,rgba(10,6,2,.95),rgba(5,3,1,.98));padding:28px;position:relative;overflow:hidden;margin-bottom:24px}
+.hero-panel::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--amber-dark) 1px,transparent 1px),linear-gradient(90deg,var(--amber-dark) 1px,transparent 1px);background-size:42px 42px;opacity:.28;transform:perspective(700px) rotateX(65deg) translateY(32%);transform-origin:center bottom}
+.eyebrow{font-size:10px;letter-spacing:6px;color:var(--amber-dim);margin-bottom:14px;position:relative}.title{font-family:'Orbitron',monospace;font-size:clamp(28px,5vw,58px);letter-spacing:4px;line-height:1.05;color:var(--amber);text-shadow:var(--glow-amber);position:relative}.title span{color:var(--teal);text-shadow:var(--glow-teal)}
+.subtitle{margin-top:14px;max-width:780px;color:#8a6730;font-size:11px;line-height:2;letter-spacing:1px;position:relative}
+.quick-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;position:relative}.badge{border:1px solid var(--border);padding:6px 10px;font-size:9px;letter-spacing:2px;background:rgba(255,170,0,.04)} .badge.teal{color:var(--teal);border-color:rgba(0,229,255,.4)} .badge.green{color:var(--green);border-color:rgba(0,255,136,.4)}
+.grid{display:grid;grid-template-columns:360px 1fr;gap:24px} @media (max-width: 980px){.grid{grid-template-columns:1fr}.nav-links{display:none}nav{padding:0 16px}main{padding:20px 14px 72px}.hero-panel{padding:20px}}
+.panel{background:var(--panel);border:1px solid var(--border);padding:20px;position:relative;overflow:hidden}.panel::after{content:'';position:absolute;top:-100%;left:0;right:0;height:32%;background:linear-gradient(180deg,transparent,rgba(255,170,0,.045),transparent);pointer-events:none}
+.panel:hover::after{top:150%;transition:top .6s}
+.panel-title{font-family:'Orbitron',monospace;font-size:12px;letter-spacing:4px;color:var(--amber);margin-bottom:18px;text-shadow:var(--glow-amber)}
+.controls{display:grid;gap:14px}.field{display:grid;gap:7px}.field label{font-size:9px;letter-spacing:2px;color:var(--amber-dim)} .field input,.field select{width:100%;background:var(--panel-2);border:1px solid var(--border);color:var(--amber);padding:12px 10px;font-family:inherit;font-size:12px}
+.range-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.range-row output{font-size:10px;color:var(--teal)} input[type=range]{accent-color:#ffaa00}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{font-family:'Orbitron',monospace;font-size:10px;letter-spacing:3px;padding:12px 14px;border:1px solid var(--border);background:var(--amber);color:var(--bg);cursor:pointer;text-decoration:none}.btn.secondary{background:transparent;color:var(--amber)} .btn:hover{filter:brightness(1.06)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}@media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}} @media (max-width:480px){.kpis{grid-template-columns:1fr}}
+.kpi{background:linear-gradient(180deg,#0d0803,#060301);border:1px solid var(--border);padding:16px;min-height:110px}.kpi-label{font-size:8px;letter-spacing:2px;color:var(--amber-dim);margin-bottom:10px}.kpi-value{font-family:'Orbitron',monospace;font-size:clamp(18px,2.2vw,28px);color:var(--amber);text-shadow:var(--glow-amber)} .kpi-sub{margin-top:10px;font-size:9px;color:#8a6730;line-height:1.6}
+.workspace{display:grid;grid-template-columns:1.35fr .9fr;gap:20px}@media (max-width:1100px){.workspace{grid-template-columns:1fr}}
+.chart-wrap{height:410px}.telemetry{display:grid;gap:14px}.telemetry-box{border:1px solid var(--border);padding:14px;background:rgba(255,170,0,.02)} .telemetry-box h3{font-family:'Orbitron',monospace;font-size:10px;letter-spacing:3px;margin-bottom:10px}.telemetry-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.telemetry-item{padding:10px;border:1px solid #1f1404;background:#090502}.telemetry-item div:first-child{font-size:8px;color:var(--amber-dim);letter-spacing:2px;margin-bottom:6px}.telemetry-item div:last-child{font-size:13px;color:var(--teal)}
+.drawer{margin-top:24px;border:1px solid var(--border);background:var(--panel)} .drawer summary{list-style:none;cursor:pointer;padding:18px 20px;font-family:'Orbitron',monospace;font-size:11px;letter-spacing:3px;color:var(--amber)} .drawer summary::-webkit-details-marker{display:none}.drawer-content{padding:0 20px 20px;color:#967337;font-size:11px;line-height:2}.subdetails{margin-top:12px;border:1px solid #1c1104}.subdetails summary{padding:12px 14px;font-size:10px;color:var(--teal)} .subdetails .inner{padding:0 14px 14px}
+.footer-bar{margin-top:24px;font-size:9px;letter-spacing:2px;color:var(--amber-dim);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 6px var(--green)}50%{opacity:.3;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<nav>
+  <div class="nav-logo">▶ MUSEUM OF MURILLO</div>
+  <ul class="nav-links">
+    <li><a href="index.html#projects">EXHIBITS</a></li>
+    <li><a href="#console">CONSOLE</a></li>
+    <li><a href="#mechanics">MECHANICS</a></li>
+  </ul>
+  <div class="nav-status"><div class="status-dot"></div><span id="dataStatus">LIVE LINK READY</span></div>
+</nav>
+<main>
+  <section class="hero-panel">
+    <div class="eyebrow">EXHIBIT 002 · AMERICAN OPTIONS · LIVE QUOTE INPUT · RETROWAVE ANALYTICS</div>
+    <h1 class="title">AMERICAN OPTIONS<br><span>PRICING CONSOLE</span></h1>
+    <p class="subtitle">Recruiter-facing pricing exhibit with live AAPL.US default loading, American Approx valuation, Greeks, interactive payoff analysis, and a hidden diagnostics bay for the math behind the machine.</p>
+    <div class="quick-badges">
+      <div class="badge teal">EODHD DEMO PIPELINE</div>
+      <div class="badge">AMERICAN APPROX</div>
+      <div class="badge green">INTERACTIVE GREEKS</div>
+      <div class="badge">PYTHON ENGINE PAIRING</div>
+    </div>
+  </section>
+
+  <section class="grid" id="console">
+    <aside class="panel">
+      <div class="panel-title">INPUT CONSOLE</div>
+      <div class="controls">
+        <div class="field"><label for="symbol">SYMBOL</label><input id="symbol" value="AAPL.US" /></div>
+        <div class="actions">
+          <button class="btn" id="fetchBtn">FETCH LIVE QUOTE</button>
+          <button class="btn secondary" id="resetBtn">RESET PRESET</button>
+        </div>
+        <div class="field"><label for="spot">SPOT PRICE</label><input id="spot" type="number" step="0.01" value="200" /></div>
+        <div class="field"><label for="strike">STRIKE</label><div class="range-row"><input id="strike" type="range" min="50" max="400" step="1" value="210" /><output id="strikeOut">210</output></div></div>
+        <div class="field"><label for="maturity">MATURITY (YEARS)</label><div class="range-row"><input id="maturity" type="range" min="0.05" max="2" step="0.01" value="0.5" /><output id="maturityOut">0.50</output></div></div>
+        <div class="field"><label for="rate">RISK-FREE RATE</label><div class="range-row"><input id="rate" type="range" min="0" max="0.1" step="0.001" value="0.045" /><output id="rateOut">4.50%</output></div></div>
+        <div class="field"><label for="dividend">DIVIDEND YIELD</label><div class="range-row"><input id="dividend" type="range" min="0" max="0.05" step="0.001" value="0.005" /><output id="dividendOut">0.50%</output></div></div>
+        <div class="field"><label for="volatility">VOLATILITY</label><div class="range-row"><input id="volatility" type="range" min="0.05" max="1" step="0.01" value="0.25" /><output id="volatilityOut">25.00%</output></div></div>
+        <div class="field"><label for="optionType">OPTION TYPE</label><select id="optionType"><option value="call">CALL</option><option value="put">PUT</option></select></div>
+      </div>
+    </aside>
+
+    <section>
+      <div class="kpis">
+        <div class="kpi"><div class="kpi-label">MODEL PRICE</div><div class="kpi-value" id="priceKpi">--</div><div class="kpi-sub">American Approx result using Black-Scholes dependency core.</div></div>
+        <div class="kpi"><div class="kpi-label">DELTA</div><div class="kpi-value" id="deltaKpi">--</div><div class="kpi-sub">European analytical reference Greek shown for sensitivity context.</div></div>
+        <div class="kpi"><div class="kpi-label">GAMMA</div><div class="kpi-value" id="gammaKpi">--</div><div class="kpi-sub">Second-order sensitivity of option value to spot movement.</div></div>
+        <div class="kpi"><div class="kpi-label">VEGA</div><div class="kpi-value" id="vegaKpi">--</div><div class="kpi-sub">Volatility exposure per 1-point implied-volatility move.</div></div>
+        <div class="kpi"><div class="kpi-label">THETA</div><div class="kpi-value" id="thetaKpi">--</div><div class="kpi-sub">Daily time decay estimate from analytical dependency layer.</div></div>
+        <div class="kpi"><div class="kpi-label">RHO</div><div class="kpi-value" id="rhoKpi">--</div><div class="kpi-sub">Rate sensitivity estimate under the baseline framework.</div></div>
+      </div>
+
+      <div class="workspace">
+        <div class="panel">
+          <div class="panel-title">PAYOFF AT EXPIRY</div>
+          <div class="chart-wrap"><canvas id="payoffChart"></canvas></div>
+        </div>
+        <div class="telemetry">
+          <div class="telemetry-box">
+            <h3>LIVE TELEMETRY</h3>
+            <div class="telemetry-grid">
+              <div class="telemetry-item"><div>SYMBOL</div><div id="symbolBox">AAPL.US</div></div>
+              <div class="telemetry-item"><div>SPOT</div><div id="spotBox">200.00</div></div>
+              <div class="telemetry-item"><div>STYLE</div><div>AMERICAN APPROX</div></div>
+              <div class="telemetry-item"><div>TYPE</div><div id="typeBox">CALL</div></div>
+              <div class="telemetry-item"><div>MATURITY</div><div id="matBox">0.50 Y</div></div>
+              <div class="telemetry-item"><div>VOL</div><div id="volBox">25.00%</div></div>
+            </div>
+          </div>
+          <div class="telemetry-box">
+            <h3>ENGINE NOTES</h3>
+            <div style="font-size:10px;color:#947038;line-height:2">
+              <div>• Public version defaults to AAPL.US because the EODHD demo path explicitly supports it.</div>
+              <div>• This exhibit labels output as American Approx rather than overstating exactness.</div>
+              <div>• Python package scaffold ships alongside this page for a local-engine path.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <details class="drawer" id="mechanics">
+        <summary>EXPLORE THE MECHANICS</summary>
+        <div class="drawer-content">
+          <p>This exhibit is built to show a recruiter both the interface layer and the quantitative-engine thinking behind it. The first iteration keeps the user experience simple while preserving honest model labeling and room for a stronger American approximation backend.</p>
+          <details class="subdetails"><summary>MODEL OVERVIEW</summary><div class="inner"><p>Inputs include spot, strike, maturity, rate, dividend yield, volatility, and option type. The display layer focuses on American Approx valuation while still using Black-Scholes analytical machinery as the dependency core for benchmark logic and Greek context.</p></div></details>
+          <details class="subdetails"><summary>FORMULA COMPONENTS</summary><div class="inner"><p>The dependency layer uses normal-distribution machinery, discounted cash-flow components, and the standard d1/d2 structure of the Black-Scholes family. This first shipping version keeps those pieces transparent while the American layer remains clearly marked as approximate.</p></div></details>
+          <details class="subdetails"><summary>DEEPER MATH</summary><div class="inner"><p>The Python scaffold is prepared for replacement of the initial premium heuristic with a fuller Barone-Adesi-Whaley style iterative implementation. That upgrade path is intentionally separated into the local engine so the GitHub exhibit stays fast and easy to use.</p></div></details>
+        </div>
+      </details>
+
+      <div class="footer-bar"><span>BMURRAWLS.GITHUB.IO / EXHIBIT 002</span><span id="clock">--:--:-- CST</span><a href="index.html" style="color:var(--amber);text-decoration:none">RETURN TO MUSEUM</a></div>
+    </section>
+  </section>
+</main>
+<script>
+const state = { symbol:'AAPL.US', spot:200, strike:210, maturityYears:0.5, rate:0.045, dividendYield:0.005, volatility:0.25, optionType:'call' };
+const $ = id => document.getElementById(id);
+function normCdf(x){ return 0.5 * (1 + erf(x / Math.sqrt(2))); }
+function erf(x){ const sign = x >= 0 ? 1 : -1; x = Math.abs(x); const a1=0.254829592,a2=-0.284496736,a3=1.421413741,a4=-1.453152027,a5=1.061405429,p=0.3275911; const t=1/(1+p*x); const y=1-(((((a5*t+a4)*t+a3)*t+a2)*t+a1)*t)*Math.exp(-x*x); return sign*y; }
+function normPdf(x){ return Math.exp(-0.5*x*x)/Math.sqrt(2*Math.PI); }
+function d1(){ return (Math.log(state.spot/state.strike)+(state.rate-state.dividendYield+0.5*state.volatility**2)*state.maturityYears)/(state.volatility*Math.sqrt(state.maturityYears)); }
+function d2(){ return d1()-state.volatility*Math.sqrt(state.maturityYears); }
+function euroPrice(){ const D1=d1(), D2=d2(), dfR=Math.exp(-state.rate*state.maturityYears), dfQ=Math.exp(-state.dividendYield*state.maturityYears); if(state.optionType==='call') return state.spot*dfQ*normCdf(D1)-state.strike*dfR*normCdf(D2); return state.strike*dfR*normCdf(-D2)-state.spot*dfQ*normCdf(-D1); }
+function greeks(){ const D1=d1(), D2=d2(), dfR=Math.exp(-state.rate*state.maturityYears), dfQ=Math.exp(-state.dividendYield*state.maturityYears), pdf=normPdf(D1), sqrtT=Math.sqrt(state.maturityYears); const gamma=dfQ*pdf/(state.spot*state.volatility*sqrtT); const vega=state.spot*dfQ*pdf*sqrtT/100; let delta,theta,rho; if(state.optionType==='call'){ delta=dfQ*normCdf(D1); theta=(-state.spot*dfQ*pdf*state.volatility/(2*sqrtT)-state.rate*state.strike*dfR*normCdf(D2)+state.dividendYield*state.spot*dfQ*normCdf(D1))/365; rho=state.strike*state.maturityYears*dfR*normCdf(D2)/100; } else { delta=dfQ*(normCdf(D1)-1); theta=(-state.spot*dfQ*pdf*state.volatility/(2*sqrtT)+state.rate*state.strike*dfR*normCdf(-D2)-state.dividendYield*state.spot*dfQ*normCdf(-D1))/365; rho=-state.strike*state.maturityYears*dfR*normCdf(-D2)/100; } return {delta,gamma,vega,theta,rho}; }
+function americanApprox(){ const euro = euroPrice(); const premium = state.optionType === 'put' ? 0.0125 * state.strike * state.volatility * Math.sqrt(state.maturityYears) : 0.0065 * state.spot * Math.max(state.dividendYield,0) * Math.sqrt(state.maturityYears); const intrinsic = state.optionType === 'call' ? Math.max(state.spot-state.strike,0) : Math.max(state.strike-state.spot,0); return Math.max(euro + premium, intrinsic); }
+function fmt(x,d=4){ return Number(x).toFixed(d); }
+function syncOutputs(){ $('strikeOut').value = Number(state.strike).toFixed(0); $('maturityOut').value = Number(state.maturityYears).toFixed(2); $('rateOut').value = (state.rate*100).toFixed(2)+'%'; $('dividendOut').value = (state.dividendYield*100).toFixed(2)+'%'; $('volatilityOut').value = (state.volatility*100).toFixed(2)+'%'; }
+function updateKPIs(){ const g = greeks(); $('priceKpi').textContent = fmt(americanApprox(),2); $('deltaKpi').textContent = fmt(g.delta,4); $('gammaKpi').textContent = fmt(g.gamma,4); $('vegaKpi').textContent = fmt(g.vega,4); $('thetaKpi').textContent = fmt(g.theta,4); $('rhoKpi').textContent = fmt(g.rho,4); $('symbolBox').textContent = state.symbol; $('spotBox').textContent = fmt(state.spot,2); $('typeBox').textContent = state.optionType.toUpperCase(); $('matBox').textContent = fmt(state.maturityYears,2)+' Y'; $('volBox').textContent = (state.volatility*100).toFixed(2)+'%'; }
+function payoffData(){ const premium = americanApprox(); const xs=[], ys=[]; for(let i=0;i<81;i++){ const s = state.spot*0.5 + (state.spot*1.0)*(i/80); xs.push(s); const intrinsic = state.optionType === 'call' ? Math.max(s-state.strike,0) : Math.max(state.strike-s,0); ys.push(intrinsic - premium); } return {xs,ys}; }
+let payoffChart;
+function renderChart(){ const p = payoffData(); if(!payoffChart){ payoffChart = new Chart($('payoffChart').getContext('2d'), { type:'line', data:{ labels:p.xs, datasets:[{ label:'Expiry P&L', data:p.ys, borderColor:'#ff3c00', backgroundColor:'rgba(255,60,0,.12)', tension:.2, pointRadius:0, borderWidth:2.2, fill:true }, { label:'Break-even Axis', data:p.xs.map(()=>0), borderColor:'#00e5ff', borderDash:[6,6], pointRadius:0, borderWidth:1.1 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ labels:{ color:'#ffaa00', font:{ family:'Share Tech Mono', size:11 } } } }, scales:{ x:{ ticks:{ color:'#8a6730', maxTicksLimit:8 }, grid:{ color:'rgba(0,229,255,.08)' }, title:{ display:true, text:'Underlying at Expiry', color:'#ffaa00' } }, y:{ ticks:{ color:'#8a6730' }, grid:{ color:'rgba(255,170,0,.08)' }, title:{ display:true, text:'P&L', color:'#ffaa00' } } } } }); }
+    else { payoffChart.data.labels = p.xs; payoffChart.data.datasets[0].data = p.ys; payoffChart.data.datasets[1].data = p.xs.map(()=>0); payoffChart.update(); }
+}
+function recompute(){ syncOutputs(); updateKPIs(); renderChart(); }
+[['strike','strike'],['maturity','maturityYears'],['rate','rate'],['dividend','dividendYield'],['volatility','volatility'],['optionType','optionType'],['spot','spot'],['symbol','symbol']].forEach(([id,key])=>{$(id).addEventListener('input',e=>{ state[key] = (id==='optionType'||id==='symbol') ? e.target.value : Number(e.target.value); recompute(); });});
+$('resetBtn').addEventListener('click',()=>{ Object.assign(state,{symbol:'AAPL.US',spot:200,strike:210,maturityYears:0.5,rate:0.045,dividendYield:0.005,volatility:0.25,optionType:'call'}); $('symbol').value=state.symbol; $('spot').value=state.spot; $('strike').value=state.strike; $('maturity').value=state.maturityYears; $('rate').value=state.rate; $('dividend').value=state.dividendYield; $('volatility').value=state.volatility; $('optionType').value=state.optionType; recompute(); });
+$('fetchBtn').addEventListener('click', async ()=>{ const symbol = $('symbol').value.trim() || 'AAPL.US'; $('dataStatus').textContent = 'FETCHING QUOTE'; try { const url = `https://eodhd.com/api/real-time/${encodeURIComponent(symbol)}?api_token=demo&fmt=json`; const res = await fetch(url); const data = await res.json(); if(data && (data.close || data.open || data.previousClose)){ state.symbol = symbol; state.spot = Number(data.close || data.open || data.previousClose); $('spot').value = state.spot; $('dataStatus').textContent = 'LIVE DEMO QUOTE'; recompute(); } else { throw new Error('No quote payload'); } } catch(err){ $('dataStatus').textContent = 'DEMO FALLBACK MODE'; recompute(); } });
+function updateClock(){ const now = new Date(); $('clock').textContent = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')} CST`; }
+setInterval(updateClock,1000); updateClock(); recompute();
+</script>
+</body>
+</html>
