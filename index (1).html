@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUSEUM OF MURILLO — Quantitative Finance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --amber: #ffaa00;
+    --amber-dim: #7a4f00;
+    --amber-dark: #1a0f00;
+    --red: #ff3c00;
+    --teal: #00e5ff;
+    --green: #00ff88;
+    --bg: #030201;
+    --panel: #080502;
+    --border: #2a1800;
+    --glow-amber: 0 0 8px #ffaa00, 0 0 24px #ffaa0050;
+    --glow-teal: 0 0 8px #00e5ff, 0 0 20px #00e5ff40;
+    --glow-red: 0 0 8px #ff3c00, 0 0 20px #ff3c0040;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--amber);
+    font-family: 'Share Tech Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* ── SCANLINES ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 3px,
+      rgba(0,0,0,0.12) 3px, rgba(0,0,0,0.12) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ── VIGNETTE ── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.75) 100%);
+    pointer-events: none;
+    z-index: 9998;
+  }
+
+  /* ── NOISE TEXTURE ── */
+  .noise {
+    position: fixed;
+    inset: 0;
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 9997;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 256px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(3,2,1,0.95);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+  }
+
+  .nav-logo {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--amber);
+    text-shadow: var(--glow-amber);
+    animation: flicker 10s infinite;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--amber-dim);
+    text-decoration: none;
+    transition: color 0.2s, text-shadow 0.2s;
+  }
+
+  .nav-links a:hover {
+    color: var(--amber);
+    text-shadow: var(--glow-amber);
+  }
+
+  .nav-status {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--amber-dim);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .status-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 6px var(--green);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 80px 32px 60px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  /* Animated grid background */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--amber-dark) 1px, transparent 1px),
+      linear-gradient(90deg, var(--amber-dark) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridScroll 20s linear infinite;
+    opacity: 0.6;
+  }
+
+  @keyframes gridScroll {
+    0% { transform: perspective(600px) rotateX(25deg) translateY(0); }
+    100% { transform: perspective(600px) rotateX(25deg) translateY(60px); }
+  }
+
+  /* Horizon glow */
+  .hero-glow {
+    position: absolute;
+    bottom: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--amber), var(--red), var(--amber), transparent);
+    box-shadow: 0 0 40px 10px rgba(255,170,0,0.3), 0 0 80px 20px rgba(255,60,0,0.15);
+    animation: horizonPulse 4s ease-in-out infinite;
+  }
+
+  @keyframes horizonPulse {
+    0%,100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 6px;
+    color: var(--amber-dim);
+    margin-bottom: 20px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: clamp(36px, 7vw, 80px);
+    line-height: 1;
+    letter-spacing: 6px;
+    color: var(--amber);
+    text-shadow: var(--glow-amber);
+    animation: fadeUp 0.8s 0.15s ease both, flicker 8s 2s infinite;
+    margin-bottom: 8px;
+  }
+
+  .hero-title span {
+    color: var(--red);
+    text-shadow: var(--glow-red);
+  }
+
+  .hero-subtitle {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(10px, 2vw, 14px);
+    letter-spacing: 8px;
+    color: var(--amber-dim);
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-desc {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #664422;
+    max-width: 560px;
+    line-height: 2;
+    margin: 0 auto 48px;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+
+  .hero-desc em {
+    color: var(--amber);
+    font-style: normal;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--bg);
+    background: var(--amber);
+    padding: 14px 32px;
+    text-decoration: none;
+    box-shadow: var(--glow-amber);
+    transition: all 0.2s;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+
+  .hero-cta:hover {
+    background: var(--red);
+    box-shadow: var(--glow-red);
+    color: var(--bg);
+  }
+
+  /* Ticker tape */
+  .ticker {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 32px;
+    background: var(--amber-dark);
+    border-top: 1px solid var(--border);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+
+  .ticker-inner {
+    display: flex;
+    white-space: nowrap;
+    animation: ticker 30s linear infinite;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--amber-dim);
+    gap: 60px;
+  }
+
+  .ticker-inner span { color: var(--green); }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION COMMON ── */
+  section {
+    padding: 80px 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .section-label {
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--amber-dim);
+  }
+
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: clamp(18px, 3vw, 28px);
+    letter-spacing: 4px;
+    color: var(--amber);
+    text-shadow: var(--glow-amber);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+
+  /* ── PROJECTS GRID ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+  }
+
+  .project-card {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 28px;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: pointer;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .project-card:nth-child(1) { animation-delay: 0.1s; }
+  .project-card:nth-child(2) { animation-delay: 0.2s; }
+  .project-card:nth-child(3) { animation-delay: 0.3s; }
+  .project-card:nth-child(4) { animation-delay: 0.4s; }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--amber), var(--red));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .project-card:hover {
+    border-color: var(--amber-dim);
+    transform: translateY(-2px);
+  }
+
+  .project-card:hover::before { transform: scaleX(1); }
+
+  /* Scan effect on hover */
+  .project-card::after {
+    content: '';
+    position: absolute;
+    top: -100%; left: 0; right: 0;
+    height: 40%;
+    background: linear-gradient(180deg, transparent, rgba(255,170,0,0.04), transparent);
+    transition: top 0.5s;
+  }
+
+  .project-card:hover::after { top: 150%; }
+
+  .card-index {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--amber-dim);
+    margin-bottom: 16px;
+  }
+
+  .card-tag {
+    display: inline-block;
+    font-size: 8px;
+    letter-spacing: 2px;
+    padding: 3px 8px;
+    border: 1px solid;
+    margin-bottom: 16px;
+  }
+
+  .tag-options { color: var(--teal); border-color: var(--teal); box-shadow: 0 0 6px rgba(0,229,255,0.2); }
+  .tag-pricing { color: var(--amber); border-color: var(--amber-dim); }
+  .tag-charts  { color: var(--green); border-color: var(--green); box-shadow: 0 0 6px rgba(0,255,136,0.2); }
+  .tag-tracker { color: var(--red); border-color: var(--red); box-shadow: 0 0 6px rgba(255,60,0,0.2); }
+
+  .card-title {
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--amber);
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .card-desc {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--amber-dim);
+    line-height: 1.9;
+    margin-bottom: 20px;
+  }
+
+  .card-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .stack-pill {
+    font-size: 8px;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    background: var(--amber-dark);
+    color: var(--amber-dim);
+    border: 1px solid #1a0f00;
+  }
+
+  .card-link {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--amber);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-link::after {
+    content: '→';
+    transition: transform 0.2s;
+  }
+
+  .project-card:hover .card-link::after { transform: translateX(4px); }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  @media (max-width: 700px) { .about-grid { grid-template-columns: 1fr; } }
+
+  .about-text {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--amber-dim);
+    line-height: 2.2;
+  }
+
+  .about-text strong {
+    color: var(--amber);
+    font-weight: normal;
+  }
+
+  .stats-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 24px;
+  }
+
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--amber-dark);
+  }
+
+  .stat-row:last-child { border-bottom: none; }
+
+  .stat-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--amber-dim);
+  }
+
+  .stat-value {
+    font-family: 'Orbitron', monospace;
+    font-size: 14px;
+    color: var(--amber);
+    text-shadow: var(--glow-amber);
+  }
+
+  /* ── CONTACT ── */
+  .contact-bar {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    max-width: 100%;
+    background: var(--panel);
+  }
+
+  .contact-label {
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--amber-dim);
+  }
+
+  .contact-value {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(14px, 2vw, 20px);
+    letter-spacing: 3px;
+    color: var(--amber);
+    text-shadow: var(--glow-amber);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-value:hover { color: var(--teal); text-shadow: var(--glow-teal); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 24px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--amber-dark);
+    border-top: 1px solid #0d0800;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes flicker {
+    0%,100% { opacity:1; }
+    91% { opacity:1; }
+    92% { opacity:0.7; }
+    93% { opacity:1; }
+    97% { opacity:0.85; }
+    98% { opacity:1; }
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity:1; box-shadow: 0 0 6px var(--green); }
+    50% { opacity:0.3; box-shadow: none; }
+  }
+
+  /* ── DIVIDER ── */
+  .full-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), var(--amber-dim), var(--border), transparent);
+  }
+
+  /* ── COMING SOON BADGE ── */
+  .badge-soon {
+    position: absolute;
+    top: 16px; right: 16px;
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: var(--amber-dim);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">▶ MUSEUM OF MURILLO</div>
+  <ul class="nav-links">
+    <li><a href="#projects">EXHIBITS</a></li>
+    <li><a href="#about">PROFILE</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+  </ul>
+  <div class="nav-status">
+    <div class="status-dot"></div>
+    SYSTEMS ONLINE
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="max-width:100%; padding-top:52px;">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">QUANTITATIVE FINANCE  ·  ALGORITHMIC TRADING  ·  MARKET ANALYTICS</div>
+    <h1 class="hero-title">MUSEUM OF<br><span>MURILLO</span></h1>
+    <div class="hero-subtitle">A PRIVATE EXHIBITION OF TECHNICAL FINANCE WORK</div>
+    <p class="hero-desc">
+      Quantitative finance tools and trading systems,
+      <em>engineered from the ground up.</em><br>
+      Options pricing · Technical analysis · Algorithmic strategy · Live market data
+    </p>
+    <a href="#projects" class="hero-cta">ENTER THE MUSEUM</a>
+  </div>
+
+  <!-- Ticker -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span>SPX</span> 5,842.47 +0.38% &nbsp;·&nbsp;
+      <span>VIX</span> 14.22 -1.20% &nbsp;·&nbsp;
+      <span>AAPL</span> 228.34 +0.82% &nbsp;·&nbsp;
+      <span>TSLA</span> 194.50 -2.14% &nbsp;·&nbsp;
+      <span>GS</span> 512.88 +1.03% &nbsp;·&nbsp;
+      <span>JPM</span> 234.10 +0.44% &nbsp;·&nbsp;
+      <span>NVDA</span> 875.22 +3.10% &nbsp;·&nbsp;
+      <span>BTC</span> 67,420 +1.88% &nbsp;·&nbsp;
+      <span>DELTA Δ</span> 0.6234 &nbsp;·&nbsp;
+      <span>GAMMA Γ</span> 0.0421 &nbsp;·&nbsp;
+      <span>THETA Θ</span> -0.034 &nbsp;·&nbsp;
+      <!-- repeat for seamless loop -->
+      <span>SPX</span> 5,842.47 +0.38% &nbsp;·&nbsp;
+      <span>VIX</span> 14.22 -1.20% &nbsp;·&nbsp;
+      <span>AAPL</span> 228.34 +0.82% &nbsp;·&nbsp;
+      <span>TSLA</span> 194.50 -2.14% &nbsp;·&nbsp;
+      <span>GS</span> 512.88 +1.03% &nbsp;·&nbsp;
+      <span>JPM</span> 234.10 +0.44% &nbsp;·&nbsp;
+      <span>NVDA</span> 875.22 +3.10% &nbsp;·&nbsp;
+      <span>BTC</span> 67,420 +1.88% &nbsp;·&nbsp;
+      <span>DELTA Δ</span> 0.6234 &nbsp;·&nbsp;
+      <span>GAMMA Γ</span> 0.0421 &nbsp;·&nbsp;
+      <span>THETA Θ</span> -0.034 &nbsp;·&nbsp;
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <div class="section-label">01</div>
+    <h2 class="section-title">EXHIBITS</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="projects-grid">
+
+    <!-- Delta Surface -->
+    <a class="project-card" href="delta-surface.html">
+      <div class="card-index">EXHIBIT 001</div>
+      <div class="card-tag tag-options">OPTIONS</div>
+      <div class="card-title">CALL OPTION<br>DELTA SURFACE</div>
+      <p class="card-desc">
+        Interactive 3D visualization of call option delta across strike price and time to expiry. Built with correct N(d₁) formula. Drag to rotate, scroll to zoom.
+      </p>
+      <div class="card-stack">
+        <span class="stack-pill">PYTHON</span>
+        <span class="stack-pill">NUMPY</span>
+        <span class="stack-pill">MATPLOTLIB</span>
+        <span class="stack-pill">SCIPY</span>
+        <span class="stack-pill">THREE.JS</span>
+      </div>
+      <div class="card-link">LAUNCH EXHIBIT</div>
+    </a>
+
+    <!-- Black-Scholes -->
+    <a class="project-card" href="black-scholes.html">
+      <div class="card-index">EXHIBIT 002</div>
+      <div class="card-tag tag-pricing">PRICING MODEL</div>
+      <div class="card-title">BLACK-SCHOLES<br>OPTIONS PRICER</div>
+      <p class="card-desc">
+        Interactive American-options pricing console with live quote input, payoff visualization, Greek telemetry, and a hidden mechanics bay designed as a recruiter-facing exhibit.
+      </p>
+      <div class="card-stack">
+        <span class="stack-pill">PYTHON</span>
+        <span class="stack-pill">SCIPY</span>
+        <span class="stack-pill">NUMPY</span>
+        <span class="stack-pill">CHART.JS</span>
+      </div>
+      <div class="card-link">LAUNCH EXHIBIT</div>
+    </a>
+
+    <!-- Stock Chart -->
+    <a class="project-card" href="stock-chart.html">
+      <div class="card-index">EXHIBIT 003</div>
+      <div class="card-tag tag-charts">TECHNICAL ANALYSIS</div>
+      <div class="card-title">STOCK CHART<br>& INDICATORS</div>
+      <p class="card-desc">
+        Interactive equity chart with live yfinance data, 20/50-day moving averages, Bollinger Bands, and volume. Built from scratch with proper financial data formatting.
+      </p>
+      <div class="card-stack">
+        <span class="stack-pill">PYTHON</span>
+        <span class="stack-pill">PLOTLY</span>
+        <span class="stack-pill">YFINANCE</span>
+        <span class="stack-pill">PANDAS</span>
+      </div>
+      <div class="card-link">LAUNCH EXHIBIT</div>
+    </a>
+
+    <!-- Stock Price Tracker -->
+    <a class="project-card" href="stock-tracker.html">
+      <div class="card-index">EXHIBIT 004</div>
+      <div class="card-tag tag-tracker">LIVE DATA</div>
+      <div class="card-title">LIVE STOCK<br>PRICE TRACKER</div>
+      <p class="card-desc">
+        Self-built real-time stock price tracker pulling live market data. Feeds directly into the Black-Scholes pricing model as the live spot price input.
+      </p>
+      <div class="card-stack">
+        <span class="stack-pill">PYTHON</span>
+        <span class="stack-pill">YFINANCE</span>
+        <span class="stack-pill">THREADING</span>
+        <span class="stack-pill">CHART.JS</span>
+      </div>
+      <div class="card-link">LAUNCH EXHIBIT</div>
+    </a>
+
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <div class="section-label">02</div>
+    <h2 class="section-title">PROFILE</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p style="margin-bottom:20px;">
+        Finance undergraduate at <strong>Rawls College of Business, Texas Tech University</strong> — building quantitative tools and trading systems that go well beyond what's expected in a finance curriculum.
+      </p>
+      <p style="margin-bottom:20px;">
+        Every project in this museum was <strong>built from scratch in Python</strong> — no templates, no Excel. Options pricing models, live market data pipelines, interactive 3D visualizations, and algorithmic strategy backtests.
+      </p>
+      <p>
+        Coursework includes <strong>Investments</strong> and <strong>Financial Statement Analysis</strong>. Interests span derivatives pricing, quantitative strategy, and the intersection of <strong>software engineering and capital markets</strong>.
+      </p>
+    </div>
+
+    <div class="stats-panel">
+      <div class="stat-row">
+        <div class="stat-label">INSTITUTION</div>
+        <div class="stat-value" style="font-size:10px; letter-spacing:1px;">TEXAS TECH · RAWLS</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-label">DEGREE</div>
+        <div class="stat-value" style="font-size:10px;">B.B.A. FINANCE</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-label">PROJECTS BUILT</div>
+        <div class="stat-value">04</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-label">PRIMARY LANGUAGE</div>
+        <div class="stat-value" style="font-size:11px;">PYTHON</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-label">FOCUS AREA</div>
+        <div class="stat-value" style="font-size:9px; letter-spacing:1px;">DERIVATIVES · QUANT</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-label">STATUS</div>
+        <div class="stat-value" style="color: var(--green); text-shadow: 0 0 8px var(--green); font-size:10px;">AVAILABLE 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- CONTACT -->
+<div class="contact-bar" id="contact">
+  <div>
+    <div class="contact-label" style="margin-bottom:8px;">03 · CONTACT</div>
+    <div class="contact-label">OPEN TO OPPORTUNITIES IN FINANCE & TRADING</div>
+  </div>
+  <div style="text-align:center;">
+    <div class="contact-label" style="margin-bottom:8px;">GITHUB</div>
+    <a href="https://github.com/BmurRawls" class="contact-value" target="_blank">BmurRawls</a>
+  </div>
+  <div style="text-align:right;">
+    <div class="contact-label" style="margin-bottom:8px;">UNIVERSITY</div>
+    <div class="contact-value" style="font-size:12px;">TEXAS TECH · RAWLS</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>© MUSEUM OF MURILLO — ALL EXHIBITS ORIGINAL WORK</div>
+  <div id="footer-clock">--:--:-- CST</div>
+  <div>BMURRAWLS.GITHUB.IO</div>
+</footer>
+
+<script>
+  // Live clock
+  function updateClock() {
+    const now = new Date();
+    const h = now.getHours().toString().padStart(2,'0');
+    const m = now.getMinutes().toString().padStart(2,'0');
+    const s = now.getSeconds().toString().padStart(2,'0');
+    document.getElementById('footer-clock').textContent = `${h}:${m}:${s} CST`;
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  // Fade in project cards on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.project-card').forEach((card, i) => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(24px)';
+    card.style.transition = `opacity 0.6s ${i * 0.1}s ease, transform 0.6s ${i * 0.1}s ease, border-color 0.3s, box-shadow 0.3s`;
+    observer.observe(card);
+  });
+</script>
+</body>
+</html>
