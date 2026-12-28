@@ -12,26 +12,30 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a3be8'/%3E%3Cpath d='M8 23V15h4v8zm6 0V9h4v14zm6 0v-5h4v5z' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap top"><a href="index.html">Brandon Murillo</a><nav aria-label="Main"><a href="index.html#projects">Projects</a><a href="undergraduate.html">Undergraduate Projects</a><a href="index.html#about">About</a><a href="https://github.com/BmurRawls">GitHub</a></nav></header>
 <main id="main">
-<div class="wrap">
-<div class="lead"><h1>Gator Capital’s edge is patience with complexity</h1><p>Derek Pilecki founded Gator Capital in 2008 and focuses on financial stocks. I studied how he finds ideas, then used his approach to judge two of his own holdings.</p></div>
+<div class="stage">
+<header class="top"><nav aria-label="Projects"><a href="index.html#projects">Projects</a><a href="undergraduate.html">Undergraduate<span class="x"> Projects</span></a></nav><a class="mark" href="index.html">Brandon Murillo</a><nav aria-label="More"><a href="index.html#about">About</a><a href="https://github.com/BmurRawls">GitHub</a></nav></header>
+<div class="open"><div class="lead"><h1>Gator Capital’s edge is patience with complexity</h1><p>Derek Pilecki founded Gator Capital in 2008 and focuses on financial stocks. I studied how he finds ideas, then used his approach to judge two of his own holdings.</p></div><div class="turn"><div id="dial"></div></div></div>
 <dl class="facts"><div><dd>2008</dd><dt>year the firm was founded, during the financial crisis</dt></div><div><dd>3 years</dd><dt>time in which he wants a case for doubling his money</dt></div><div><dd>26%</dd><dt>annual return that goal requires</dt></div><div><dd>30%</dd><dt>fall in price that a holding must be able to survive</dt></div></dl>
+</div>
+<div class="wrap">
 <section class="two"><div class="stack"><h2>How he builds a position</h2><ul class="plain"><li>Stay in one sector and keep the research simple.</li><li>Look for spin-offs and forced sellers, where the parent company has to sell.</li><li>Ask whether the investment could double in three years.</li><li>Wait for a low price and a trigger, such as a new chief executive or a buyback.</li><li>Ask first whether the business survives a bad year, and only then what it is worth.</li></ul></div><div id="hold"></div></section><section class="two"><div class="stack"><h2>The holding I like: First Citizens</h2><p>It bought Silicon Valley Bank’s assets at a steep discount in 2023. The accounting that followed is hard to model, so many investors skipped it. That is the kind of work this manager is set up to do.</p></div><div class="stack"><h2>The holding I would avoid: Robinhood</h2><p>It was his largest position in June 2026, but the price had already run past his own test of doubling in three years. Growth now leans on newer products, including prediction markets, where the rules are unsettled.</p></div></section>
 <section><h2>What I take from it</h2><div class="notes"><div><h3>Where the edge comes from</h3><p>Many investors still avoid financials because of 2008. Others skip insurers and spin-offs because the accounting is difficult. He is willing to do both.</p></div><div><h3>How I would label the style</h3><p>He is a true value investor. He buys where the market overstates risk, and he accepts complexity to get there.</p></div><div><h3>What I would take from it</h3><p>I would use the return hurdle and the survival test. I would not limit myself to one sector yet.</p></div></div></section><section><h2>Sources</h2><ul class="plain" style="margin-top:20px"><li>The opinions on First Citizens and Robinhood are mine, not Gator Capital’s.</li><li>Student Managed Investment Fund (FIN 4326), Texas Tech University, fall 2026.</li><li><a href="https://www.gatorcapital.com/about">Gator Capital, About</a></li><li><a href="https://stockspinoffinvesting.com/derek-pilecki-of-gator-capital-discusses-his-approach-to-investing-in-financial-spin-offs/">Stock Spinoff Investing, interview with Derek Pilecki</a></li><li><a href="https://www.intelligentinvesting.ai/the-edge/lessons-from-derek-pilecki">Intelligent Investing, Lessons from Derek Pilecki</a></li><li>Holdings: <a href="https://www.secform4.com/portfolio-holdings/1570284.html">Form 13F filed in August 2026</a>, for June 30, 2026. Later filings differ.</li></ul></section>
-<section><h2>Next undergraduate project</h2><p style="margin-top:12px;font-size:20px"><a href="smif-frost-texas-capital.html">Frost Bank’s price assumes its margin will shrink</a></p></section>
+<section class="next"><p class="soft">Next undergraduate project</p><a href="smif-citigroup-forecast.html">Citigroup’s path to 15% runs through its old costs</a></section>
 </div>
 </main>
-<footer><div class="wrap small soft"><span>Brandon Murillo, Texas Tech University</span><span>Student work for education. Not investment advice.</span></div></footer>
+<footer><div class="wrap small"><span>Brandon Murillo, Texas Tech University</span><span>Student work for education. Not investment advice.</span></div></footer>
 <script src="models.js"></script>
 <script src="ui.js"></script>
 <script>
 {
+const set = UI.dial(UI.$("dial"), { face: "#4b2a5e", min:0,max:40,step:5,fmt:v=>v.toFixed(0)+"%",title:"Required return",unit:"a year, to double in three", });
+set(26);
 UI.bars(UI.$("hold"), [["Robinhood", 8.8, "8.8%", true], ["Compass", 7.2, "7.2%"], ["First Citizens", 4.0, "4.0%", true], ["UMB Financial", 4.0, "4.0%"], ["UBS", 3.7, "3.7%"]]);
 UI.$("hold").insertAdjacentHTML("afterbegin", '<p class="cap">Largest reported holdings, June 30, 2026<span>Share of the reported US stock portfolio. Blue marks the two I discuss.</span></p>');
 }

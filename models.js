@@ -192,6 +192,75 @@
     return bisect(roe => residualIncome({ ...b, roe, roeEnd: roe }, r).value - b.price, 0, 0.6);
   }
 
+  /* ---------- Citigroup forecast by business (October 2026 class workbook) ---------- */
+
+  // $ billions, except per share. Prices are from October 27, 2026. start holds rounded 2026 estimates;
+  // each growth, spread and yield row is my assumption for 2027 to 2030.
+  const CITI_FC = {
+    price: 122.69, shares: 1.6552, book: 168.0, bookShare: 102.75, preTax2026: 28.54, stub: 65 / 365,
+    start: { deposits: 1025, fees: 8.37, fixed: 17.94, equities: 7.38, banking: 5.2, lending: 1.5, bankingOther: 0.55, assets: 771, wealthDeposits: 420, cards: 178, wealthRevenue: 12.78, cardRevenue: 18.66, servicesRevenue: 25.79, otherRevenue: 6.37, coreCosts: 48.48, otherCosts: 7.94, provision: 10.63 },
+    depositGrowth: [0.06, 0.055, 0.05, 0.05], depositSpread: [0.0168, 0.0166, 0.0165, 0.0165], feeGrowth: [0.08, 0.07, 0.07, 0.06],
+    fixedGrowth: [0.01, 0.03, 0.03, 0.03], equityGrowth: [-0.03, 0.04, 0.04, 0.04],
+    bankingGrowth: [0.12, 0.06, 0.06, 0.05], lendingGrowth: [0.02, 0.02, 0.02, 0.02],
+    assetGrowth: [0.10, 0.09, 0.09, 0.08], assetYield: [0.0054, 0.0054, 0.0053, 0.0053], wealthDepositGrowth: [0.04, 0.04, 0.04, 0.04], wealthSpread: [0.0210, 0.0208, 0.0206, 0.0205],
+    cardGrowth: [0.05, 0.05, 0.05, 0.045], cardYield: [0.1055, 0.1060, 0.1065, 0.1065], cardLoss: [0.041, 0.0415, 0.0415, 0.0415], cardReserve: 0.003,
+    otherRevenue: [6.0, 5.6, 5.3, 5.1], otherCosts: [6.7, 6.1, 5.6, 5.3], costRatio: [0.538, 0.535, 0.533, 0.530],
+    provisions: [2.92, 2.84, 2.81, 2.83], tax: 0.25, minority: [0.12, 0.10, 0.10, 0.10], preferred: 1.33,
+    payout: [0.95, 0.90, 0.85, 0.85], dividend: [2.86, 3.12, 3.61, 3.80], buybackMultiple: [1.30, 1.35, 1.40, 1.45],
+    ke: 0.05 + 1.10 * 0.0425 - 0.005, keLong: 0.05 + 1.124 * 0.0425 - 0.005, growth: 0.03,
+    // The five levers on the page. Zero shifts and full savings give my forecast.
+    depositShift: 0, costShift: 0, lossShift: 0, savings: 1, premium: 0.01, longROTCE: 0.14,
+  };
+
+  /** Four-year forecast by business line, then ten years of residual income plus a terminal value. */
+  function citiForecast(i) {
+    const s = i.start, years = [];
+    let { deposits, fees, fixed, equities, banking, lending, assets, wealthDeposits, cards } = s;
+    // Reconciling items: set so that 2026 ties to its pre-tax estimate, then held.
+    const reconcile = i.preTax2026 - (s.servicesRevenue + s.fixed + s.equities + s.banking + s.lending + s.bankingOther + s.wealthRevenue + s.cardRevenue + s.otherRevenue - s.coreCosts - s.otherCosts - s.provision);
+    let book = i.book, shares = i.shares;
+    for (let t = 0; t < 4; t++) {
+      const ramp = (t + 1) / 4, before = assets;
+      deposits *= 1 + i.depositGrowth[t] + i.depositShift; fees *= 1 + i.feeGrowth[t];
+      fixed *= 1 + i.fixedGrowth[t]; equities *= 1 + i.equityGrowth[t];
+      banking *= 1 + i.bankingGrowth[t]; lending *= 1 + i.lendingGrowth[t];
+      assets *= 1 + i.assetGrowth[t]; wealthDeposits *= 1 + i.wealthDepositGrowth[t]; cards *= 1 + i.cardGrowth[t];
+      const services = deposits * i.depositSpread[t] + fees, markets = fixed + equities, bank = banking + lending + s.bankingOther;
+      const wealth = (before + assets) / 2 * i.assetYield[t] + wealthDeposits * i.wealthSpread[t], card = cards * i.cardYield[t];
+      const core = services + markets + bank + wealth + card, revenue = core + i.otherRevenue[t];
+      const costs = core * (i.costRatio[t] + i.costShift * ramp) + s.otherCosts - i.savings * (s.otherCosts - i.otherCosts[t]);
+      const credit = cards * (i.cardLoss[t] + i.lossShift + i.cardReserve) + i.provisions[t];
+      const preTax = revenue - costs - credit + reconcile, income = preTax * (1 - i.tax) - i.minority[t] - i.preferred;
+      const close = book + income * (1 - i.payout[t]), dividends = i.dividend[t] * shares;
+      const end = shares - (income * i.payout[t] - dividends) / (i.buybackMultiple[t] * book / shares);
+      years.push({ year: 2027 + t, services, markets, bank, wealth, card, other: i.otherRevenue[t], revenue, costs, credit, preTax, income, rotce: income / ((book + close) / 2), eps: income / ((shares + end) / 2), growth: close / book - 1 });
+      book = close; shares = end;
+    }
+    const ke = i.ke + i.premium, last = years[3], path = [];
+    let open = i.book, pv = 0;
+    for (let t = 1; t <= 10; t++) {
+      const k = Math.max(0, t - 4) / 6, y = years[t - 1];
+      const rotce = y ? y.rotce : last.rotce + (i.longROTCE - last.rotce) * k, g = y ? y.growth : last.growth + (i.growth - last.growth) * k;
+      pv += (rotce - ke) * open * Math.pow(1 + ke, -t);
+      path.push({ year: 2026 + t, rotce, open }); open *= 1 + g;
+    }
+    const terminal = (i.longROTCE - i.keLong) * open / (i.keLong - i.growth) * Math.pow(1 + ke, -10);
+    const value = (i.book + pv + terminal) * Math.pow(1 + ke, -i.stub) / (i.book / i.bookShare);
+    return { years, path, ke, pv, terminal, value, upside: value / i.price - 1 };
+  }
+
+  /* ---------- Volatility targeting (2026 class presentation) ---------- */
+
+  /** Exposure for an equal-weight portfolio of n stocks with the same volatility and pairwise correlation.
+      Exposure = calm variance / current variance, up to cap. */
+  const portfolioVol = (n, vol, corr) => vol * Math.sqrt(1 / n + (1 - 1 / n) * corr);
+  const VOL_TARGET = { n: 16, calmVol: 0.28, calmCorr: 0.35, vol: 0.38, corr: 0.70, cap: 1 };
+  function volTarget(i) {
+    const calm = portfolioVol(i.n, i.calmVol, i.calmCorr), now = portfolioVol(i.n, i.vol, i.corr), fixed = portfolioVol(i.n, i.vol, i.calmCorr);
+    const exposure = Math.min(i.cap, (calm / now) ** 2), blind = Math.min(i.cap, (calm / fixed) ** 2);
+    return { calm, now, fixed, exposure, blind, risk: exposure * now, blindRisk: blind * now };
+  }
+
   /* ---------- Frost Bank reverse residual income (October 2026 class memo) ---------- */
 
   // $ millions, except per share. Dates and prices are as of October 9, 2026.
@@ -361,7 +430,7 @@
   }
 
   return {
-    bisect, XOM_PXD, merger, PXD_NAV, arpsCum, fitPdpDecline, nav, navBreakevenWTI, FROST, frostRI, frostImpliedMargin, BANKS, RI_BASE, CITI_VIEW, residualIncome, impliedROE,
+    bisect, XOM_PXD, merger, PXD_NAV, arpsCum, fitPdpDecline, nav, navBreakevenWTI, FROST, frostRI, frostImpliedMargin, BANKS, RI_BASE, CITI_VIEW, CITI_FC, citiForecast, VOL_TARGET, portfolioVol, volTarget, residualIncome, impliedROE,
     NV5, NV5_DEAL, nv5Merger, NV5_LBO, nv5LBO, nv5MaxPrice, normCdf, bsm, crr,
   };
 });

@@ -12,28 +12,32 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a3be8'/%3E%3Cpath d='M8 23V15h4v8zm6 0V9h4v14zm6 0v-5h4v5z' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap top"><a href="index.html">Brandon Murillo</a><nav aria-label="Main"><a href="index.html#projects">Projects</a><a href="undergraduate.html">Undergraduate Projects</a><a href="index.html#about">About</a><a href="https://github.com/BmurRawls">GitHub</a></nav></header>
 <main id="main">
-<div class="wrap">
-<div class="lead"><h1>Early exercise is worth real money on American puts</h1><p>Most listed stock options can be exercised early, but the Black-Scholes formula assumes they cannot. This tool prices both and shows the gap.</p><div class="btns"><a class="btn line" href="models.js">View the code</a></div></div>
+<div class="stage">
+<header class="top"><nav aria-label="Projects"><a href="index.html#projects">Projects</a><a href="undergraduate.html">Undergraduate<span class="x"> Projects</span></a></nav><a class="mark" href="index.html">Brandon Murillo</a><nav aria-label="More"><a href="index.html#about">About</a><a href="https://github.com/BmurRawls">GitHub</a></nav></header>
+<div class="open"><div class="lead"><h1>Early exercise is worth real money on American puts</h1><p>Most listed stock options can be exercised early, but the Black-Scholes formula assumes they cannot. This tool prices both and shows the gap.</p><div class="btns"><a class="btn line" href="models.js">View the code</a></div></div><div class="turn"><div id="dial"></div></div></div>
 <dl class="facts"><div><dd>$13.75</dd><dt>American put, one year, stock $100, strike $110</dt></div><div><dd>$12.66</dd><dt>the same put without early exercise</dt></div><div><dd>500</dd><dt>steps in the American option tree</dt></div></dl>
+</div>
+<div class="wrap">
 <section id="model"><h2>The pricer</h2><p class="soft" style="margin-top:12px">Start with the put, then switch to a call with no dividend. The gap disappears.</p><div class="model"><form class="inputs" id="inputs" onsubmit="return false"></form><div class="out"><dl class="result" id="res"></dl>
 <figure><figcaption>Profit at expiry and value today<span>Per share, for a buyer who pays the American price.</span></figcaption><div id="pay" data-label="Line chart of option value today and profit at expiry against stock price"></div></figure>
 <figure><figcaption>Delta by strike and time to expiry<span>Drag sideways to turn it.</span></figcaption><canvas id="surf" height="380" role="img" aria-label="Three-dimensional surface of option delta by strike and time"></canvas></figure></div></div></section>
 <section><h2>What I take from it</h2><div class="notes"><div><h3>Puts reward early exercise</h3><p>A deep in-the-money put pays its strike sooner if exercised, and that cash earns interest. The higher the rate, the wider the gap.</p></div><div><h3>Calls usually do not</h3><p>Without a dividend, exercising a call early gives up time value for nothing. The tree gives the same price as Black-Scholes.</p></div><div><h3>Delta sharpens near expiry</h3><p>Close to expiry, delta jumps from near 0 to near 1 around the stock price. That steep edge is where hedging is hardest.</p></div></div></section><section class="two"><div class="stack"><h2>Method</h2><ul class="plain"><li>European prices and Greeks use the Black-Scholes-Merton formula with a dividend yield.</li><li>American prices use a 500-step Cox-Ross-Rubinstein tree that checks early exercise at every step.</li><li>Tests compare the Greeks with numerical derivatives and the tree with published benchmark prices.</li></ul></div><div class="stack"><h2>Limits</h2><ul class="plain"><li>Volatility and rates are constant. Real markets show a volatility smile.</li><li>Dividends are a continuous yield, not dated payments.</li><li>Greeks are for the European option.</li></ul></div></section><section><h2>Sources</h2><ul class="plain small" style="margin-top:20px"><li>Cox, Ross and Rubinstein, “Option Pricing: A Simplified Approach,” Journal of Financial Economics, 1979</li><li>Black and Scholes, “The Pricing of Options and Corporate Liabilities,” Journal of Political Economy, 1973</li></ul></section>
-<section><h2>Next project</h2><p style="margin-top:12px;font-size:20px"><a href="pioneer-nav.html">What was Pioneer worth?</a></p></section>
+<section class="next"><p class="soft">Next project</p><a href="pioneer-nav.html">What was Pioneer worth?</a></section>
 </div>
 </main>
-<footer><div class="wrap small soft"><span>Brandon Murillo, Texas Tech University</span><span>Student work for education. Not investment advice.</span></div></footer>
+<footer><div class="wrap small"><span>Brandon Murillo, Texas Tech University</span><span>Student work for education. Not investment advice.</span></div></footer>
 <script src="models.js"></script>
 <script src="ui.js"></script>
 <script>
 {
+const set = UI.dial(UI.$("dial"), { face: "#2b2d33", min:0,max:30,step:5,fmt:v=>"$"+Math.round(v),title:"American option",unit:"price per share" });
+set(13.75,"$13.75");
 const { $, usd, num } = UI, M = Models;
 let o = {}, am = 0, angle = -0.65;
 const cv = $("surf"), css = n => { const t = document.createElement("span"); t.style.color = `var(${n})`; document.body.append(t); const c = getComputedStyle(t).color; t.remove(); return c; };
@@ -85,6 +89,7 @@ UI.inputs($("inputs"), [
 ], { type: "put", S: 100, K: 110, T: 1, vol: .25, r: .05, q: 0 }, i => {
   o = i; am = M.crr(i); const e = M.bsm(i);
   UI.results($("res"), [["American price", usd(am)], ["European price", usd(e.price)], ["Early exercise adds", usd(Math.max(0, am - e.price))], ["Delta", num(e.delta, 3)], ["Gamma", num(e.gamma, 4)], ["Vega, per point", num(e.vega, 3)], ["Theta, per day", num(e.theta, 3)], ["Rho, per point", num(e.rho, 3)]]);
+  set(am,UI.usd(am));
   drawPay(); surface();
 });
 }

@@ -12,16 +12,18 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a3be8'/%3E%3Cpath d='M8 23V15h4v8zm6 0V9h4v14zm6 0v-5h4v5z' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap top"><a href="index.html">Brandon Murillo</a><nav aria-label="Main"><a href="index.html#projects">Projects</a><a href="undergraduate.html">Undergraduate Projects</a><a href="index.html#about">About</a><a href="https://github.com/BmurRawls">GitHub</a></nav></header>
 <main id="main">
-<div class="wrap">
-<div class="lead"><h1>A sponsor could match the NV5 bid only if the whole plan came true</h1><p>Acuren agreed to buy NV5, an engineering and testing firm, for $23.00 a share in May 2025. I looked at the same price from two seats: the strategic buyer that won, and a private equity sponsor deciding whether to top it.</p><div class="btns"><a class="btn" href="nv5-merger-lbo-model.xlsx" download>Download the Excel model</a><a class="btn line" href="models.js">View the code</a></div></div>
+<div class="stage">
+<header class="top"><nav aria-label="Projects"><a href="index.html#projects">Projects</a><a href="undergraduate.html">Undergraduate<span class="x"> Projects</span></a></nav><a class="mark" href="index.html">Brandon Murillo</a><nav aria-label="More"><a href="index.html#about">About</a><a href="https://github.com/BmurRawls">GitHub</a></nav></header>
+<div class="open"><div class="lead"><h1>A sponsor could match the NV5 bid only if the whole plan came true</h1><p>Acuren agreed to buy NV5, an engineering and testing firm, for $23.00 a share in May 2025. I looked at the same price from two seats: the strategic buyer that won, and a private equity sponsor deciding whether to top it.</p><div class="btns"><a class="btn" href="nv5-merger-lbo-model.xlsx" download>Download the Excel model</a><a class="btn line" href="models.js">View the code</a></div></div><div class="turn"><div id="dial"></div></div></div>
 <dl class="facts"><div><dd>10.3x</dd><dt>2025E EBITDA paid, before synergies</dt></div><div><dd>10.4%</dd><dt>return on invested capital by 2029, up from 7.1%</dt></div><div><dd>20.4%</dd><dt>sponsor IRR at $23 if management’s plan is met</dt></div><div><dd>$21.47</dd><dt>most a sponsor could pay for 20% if 75% of the growth arrives</dt></div></dl>
+</div>
+<div class="wrap">
 <section id="model"><h2>The model</h2><p class="soft" style="margin-top:12px">Changing the offer price moves both cases at once.</p><div class="model"><form class="inputs" id="inputs" onsubmit="return false"></form><div class="out"><div><h3>If Acuren buys it</h3><dl class="result" id="r1" style="margin-top:14px"></dl></div>
 <figure><figcaption>Return on the price paid, by year<span>After-tax operating profit with synergies over price plus fees. The line marks a 10% hurdle.</span></figcaption><div id="roic" data-label="Bar chart of return on invested capital by year"></div></figure>
 <div><h3>If a sponsor buys it</h3><dl class="result" id="r2" style="margin-top:14px"></dl></div>
@@ -30,14 +32,16 @@
 <section><h2>Sponsor debt schedule</h2><div class="scroll" id="tbl" style="margin-top:20px"></div></section>
 <section><h2>Recent engineering deals</h2><p class="soft" style="margin-top:12px">Power and grid engineering has sold for far more than general engineering and testing.</p><div style="margin-top:24px;max-width:760px" id="deals"></div></section>
 <section><h2>What I take from it</h2><div class="notes"><div><h3>Accretion flatters this deal</h3><p>Adjusted EPS rises about 48%, mostly because Acuren’s own earnings were thin after interest. On reported accounting the combined company showed a pro forma loss. I would not present the 48% without the return on capital beside it.</p></div><div><h3>Return on capital is the fairer test</h3><p>Year one earns 7.1% on the price paid. It takes growth through 2029 to reach 10.4%. The deal works if NV5 keeps growing about 10% a year, and not otherwise.</p></div><div><h3>Why a strategic buyer won</h3><p>A sponsor needs the full plan and no fall in the multiple to reach 20%. Acuren can add $20 million of cost savings and pay partly in stock, so it can live with more going wrong.</p></div></div></section><section class="two"><div class="stack"><h2>Method</h2><ul class="plain"><li>The merger case uses 2025E adjusted earnings, which leave out amortization of acquired intangibles, as both companies report them.</li><li>Fees and cash used are set so that new debt equals the $850 million term loan in the announcement.</li><li>The LBO uses NV5 management’s EBITDA and unlevered cash flow from the prospectus. It closes at the end of 2025 and sells at the end of 2029.</li><li>Interest is charged on opening balances, and tax relief on interest is capped at 30% of EBITDA. All free cash flow repays debt.</li><li>If growth falls short, cash flow drops by the after-tax EBITDA shortfall.</li></ul></div><div class="stack"><h2>Limits</h2><ul class="plain"><li>Sponsor leverage (5.0x), pricing and fees are my assumptions. No sponsor bid was disclosed in the documents I used.</li><li>Acuren’s depreciation and interest for 2025 are my estimates from its 2024 results.</li><li>Management’s plan includes growth from small acquisitions.</li><li>Both companies add back stock compensation, which was $26 million at NV5 in 2024. It is a real cost.</li></ul></div></section><section><h2>Sources</h2><ul class="plain small" style="margin-top:20px"><li><a href="https://www.sec.gov/Archives/edgar/data/2032966/000121390025043678/ea024232501ex99-1_acuren.htm">Merger announcement, May 15, 2025</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/2032966/000121390025060450/ea0244768-03.htm">Merger prospectus</a>: projections, share prices, financing rate and the Baird analysis</li><li><a href="https://www.sec.gov/Archives/edgar/data/1532961/000162828025006749/nvee-2024xq4xexx991.htm">NV5 2024 results</a></li><li><a href="https://www.businesswire.com/news/home/20250327902309/en">Acuren 2024 results</a></li><li><a href="https://www.wsp.com/en-gl/news/2024/wsp-to-acquire-power-engineers">WSP / POWER Engineers</a> and <a href="https://www.wsp.com/en-gl/investors/press-releases/details/WSP-to-acquire-TRC,-supercharging-its-leading-position-in-the-Power--Energy-sector/3205869/2025">WSP / TRC</a></li></ul></section>
-<section><h2>Next project</h2><p style="margin-top:12px;font-size:20px"><a href="options-lab.html">Option pricing and Greeks</a></p></section>
+<section class="next"><p class="soft">Next project</p><a href="options-lab.html">Option pricing and Greeks</a></section>
 </div>
 </main>
-<footer><div class="wrap small soft"><span>Brandon Murillo, Texas Tech University</span><span>Student work for education. Not investment advice.</span></div></footer>
+<footer><div class="wrap small"><span>Brandon Murillo, Texas Tech University</span><span>Student work for education. Not investment advice.</span></div></footer>
 <script src="models.js"></script>
 <script src="ui.js"></script>
 <script>
 {
+const set = UI.dial(UI.$("dial"), { face: "#0f4236", min:0,max:40,step:5,fmt:v=>v.toFixed(0)+"%",title:"Sponsor return",unit:"a year, at Acuren’s price",mark:20,markText:"Marker: 20% target" });
+set(20.4,"20.4%");
 const { $, num, usd, pct, x } = UI, M = Models, N = M.NV5;
 let steps = [], roic = [], offer = 23, lboRange = [21, 23];
 const drawFall = UI.waterfall($("fall"), () => steps, 290, v => num(v));
@@ -66,6 +70,7 @@ UI.inputs($("inputs"), [
   offer = i.offer; roic = m.roic; lboRange = [M.nv5MaxPrice(N, i, .25), M.nv5MaxPrice(N, i, .2)].map(v => Math.max(15, Math.min(37, v)));
   UI.results($("r1"), [["Return on invested capital, 2029", pct(m.roic[4])], ["Adjusted EPS accretion", pct(m.accretion)], ["Enterprise value", "$" + num(m.ev) + "mm"], ["EV / EBITDA, with synergies", x(m.multiple) + " / " + x(m.multipleSyn)], ["Debt / EBITDA after closing", x(m.leverage)], ["NV5 holders own", pct(m.ownership)]]);
   UI.results($("r2"), [["Internal rate of return", pct(l.irr)], ["Multiple of money", l.moic.toFixed(2) + "x"], ["Sponsor equity", "$" + num(l.sponsor) + "mm"], ["Highest price for 20%", usd(M.nv5MaxPrice(N, i, .2))], ["EBITDA / interest, year one", x(l.rows[0].coverage)]]);
+  set(l.irr*100,UI.pct(l.irr));
   const b = l.bridge;
   steps = [["Equity|in", l.sponsor, true], ["EBITDA|growth", b.growth], ["Multiple|change", b.multiple], ["Debt|repaid", b.debt], ["Fees|", b.fees], ["Equity|out", l.exitEquity, true]];
   drawFall(); drawRoic(); drawField();

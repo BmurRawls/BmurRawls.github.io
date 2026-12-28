@@ -125,3 +125,25 @@ test("Frost: the web model reproduces the memo's sensitivity table to within $1"
   for (const [ke, row] of Object.entries(memo)) row.forEach((v, j) => near(M.frostRI({ ...M.FROST, ke: +ke, margin: margins[j] }).value, v, 1));
   near(M.frostImpliedMargin(M.FROST), 0.376, 0.001);
 });
+
+test("Citigroup forecast: reproduces the memo's returns, earnings and value", () => {
+  const r = M.citiForecast(M.CITI_FC);
+  [0.129, 0.137, 0.144, 0.150].forEach((want, i) => near(r.years[i].rotce, want, 0.0006));
+  near(r.years[2].eps, 18.14, 0.1);
+  near(r.value, 163, 0.5);
+});
+
+test("Citigroup forecast: missing the cost savings hurts 2030 returns most", () => {
+  const at = x => M.citiForecast({ ...M.CITI_FC, ...x }).years[3].rotce, cut = at({ savings: 0 });
+  for (const x of [{ costShift: 0.02 }, { lossShift: 0.01 }, { depositShift: -0.025 }]) assert.ok(cut < at(x) && at(x) < at({}));
+});
+
+test("volatility targeting: exposure is calm variance over current variance", () => {
+  near(M.portfolioVol(1, 0.3, 0.5), 0.3, 1e-12);
+  near(M.portfolioVol(16, 0.3, 1), 0.3, 1e-12);
+  const calm = M.volTarget({ ...M.VOL_TARGET, vol: M.VOL_TARGET.calmVol, corr: M.VOL_TARGET.calmCorr });
+  near(calm.exposure, 1, 1e-12);
+  const v = M.volTarget({ ...M.VOL_TARGET, cap: 5 });
+  near(v.exposure * v.now ** 2, v.calm ** 2, 1e-12);
+  assert.ok(v.exposure < v.blind);
+});

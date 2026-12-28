@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Volatility targeting in financials</title>
+<meta name="claude:search" content="Student review of a 2026 finance paper on scaling investments by recent volatility, tested on 16 US financial stocks. A metal gauge on a dark ground shows how much to hold, with sliders, bar charts and tables below. Also a risk targeting calculator or factor timing study.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A review and test of Barroso, Maio and Wang (2026) on volatility-managed portfolios, using 16 US financial stocks.">
+<meta property="og:title" content="Volatility targeting in financials">
+<meta property="og:description" content="A review and test of Barroso, Maio and Wang (2026) on volatility-managed portfolios, using 16 US financial stocks.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a3be8'/%3E%3Cpath d='M8 23V15h4v8zm6 0V9h4v14zm6 0v-5h4v5z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<div class="stage">
+<header class="top"><nav aria-label="Projects"><a href="index.html#projects">Projects</a><a href="undergraduate.html">Undergraduate<span class="x"> Projects</span></a></nav><a class="mark" href="index.html">Brandon Murillo</a><nav aria-label="More"><a href="index.html#about">About</a><a href="https://github.com/BmurRawls">GitHub</a></nav></header>
+<div class="open"><div class="lead"><h1>Volatility timing works when correlations move</h1><p>Many investors cut exposure when markets turn volatile. A 2026 paper by Barroso, Maio and Wang finds that this rarely helps a single factor but does help a mix of them, because it reacts when everything starts moving together. I tested the idea on 16 financial stocks.</p><div class="btns"><a class="btn" href="#model">Try the gauge</a><a class="btn line" href="models.js">View the code</a></div></div><div class="turn"><div id="dial"></div></div></div>
+<dl class="facts"><div><dd>3 of 9</dd><dt>single factors that pass the paper’s strictest test</dt></div><div><dd>+3.1%</dd><dt>yearly alpha in my test when exposure follows correlations</dt></div><div><dd>(0.2%)</dd><dt>the same test with correlations set to zero</dt></div><div><dd>Under 0.4x</dd><dt>exposure in the 2022 rate shock and the 2023 bank crisis</dt></div></dl>
+</div>
+<div class="wrap">
+<section id="model"><h2>How the rule cuts risk</h2><p class="soft" style="margin-top:12px">Hold less when recent variance is above its calm level. The example opens on a bank-crisis style shock: stocks swing more, and they swing together.</p><div class="model"><form class="inputs" id="inputs" onsubmit="return false"></form><div class="out"><dl class="result" id="res"></dl>
+<div><p class="cap">Exposure as correlation rises<span>Blue follows correlation. Grey reacts to stock volatility only.</span></p><div id="curve" data-label="Line chart of portfolio exposure against average correlation between the stocks"></div></div>
+<p class="small soft">This is a simplified illustration with equal weights and one average correlation. The study below uses the full matrix of weekly returns.</p></div></div></section>
+<section class="two"><div class="stack"><h2>What the paper finds</h2><p>Scaling by recent variance was thought to improve almost every factor. Over 1967 to 2024, and without borrowing, only momentum, profitability (ROE) and betting against beta clear the paper’s strict bar.</p><p>Mixes of factors do better. Switch off the changes in correlation and most of that gain goes away.</p></div><div id="factors"></div></section>
+<section class="two"><div class="stack"><h2>What I find in financials</h2><p>I built a 16-stock portfolio of banks, brokers, insurers and payment firms with the same volatility as the sector index. Then I scaled it by 12 weeks of realized variance, measured three ways.</p><p>The pattern matches the paper. The gain appears only when correlations are allowed to move.</p></div><div class="scroll" id="alpha"></div></section>
+<section><h2>What I would not claim</h2><div class="notes"><div><h3>The weights use hindsight</h3><p>I chose the 16 weights to look good over the same five years I tested. The portfolio’s own 11% yearly alpha says little about the future, so I do not lead with it.</p></div><div><h3>Alpha is not a higher return</h3><p>The managed version ended the period below the plain portfolio at the same volatility. It did beat the sector benchmark, with a worst loss of 18.6% against 24.3%.</p></div><div><h3>The window matters</h3><p>The result holds with 8 and 12 weeks of data but not with 4 or 26. That could be noise. Exposure also peaked near 5 times, and trading costs are left out.</p></div></div></section>
+<section class="two"><div class="stack"><h2>How I would use it</h2><p>I would use it as a warning light, not as a source of return. When holdings start to move together, the diversification that justified the position sizes is gone. That is the time to cut risk, with a firm cap on borrowing.</p></div><div class="stack"><h2>What I would test next</h2><ul class="plain"><li>Weights and scaling set only with data available at the time.</li><li>Results after trading and borrowing costs.</li><li>Daily data, or a forecasting model for correlation.</li></ul></div></section>
+<section><h2>Sources</h2><ul class="plain small" style="margin-top:20px"><li>Pedro Barroso, Paulo Maio and Haoxu Wang, “On Volatility-Managed Portfolios: The Role of Conditional Factor Correlations”, working paper, June 2026.</li><li>Alan Moreira and Tyler Muir, “Volatility-Managed Portfolios”, Journal of Finance 72, 2017.</li><li>My test uses weekly returns from October 2021 to October 2026. The benchmark averages the XLF fund and the S&amp;P 500 Financials index.</li><li>Student Managed Investment Fund (FIN 4326), Texas Tech University, fall 2026.</li></ul></section>
+<section class="next"><p class="soft">Next undergraduate project</p><a href="smif-frost-texas-capital.html">Frost Bank’s price assumes its margin will shrink</a></section>
+</div>
+</main>
+<footer><div class="wrap small"><span>Brandon Murillo, Texas Tech University</span><span>Student work for education. Not investment advice.</span></div></footer>
+<script src="models.js"></script>
+<script src="ui.js"></script>
+<script>
+{
+const set = UI.dial(UI.$("dial"), { face: "#1c4d57", min:0,max:1,step:.2,fmt:v=>v.toFixed(1)+"x",title:"Exposure",unit:"share of normal position size" });
+const { $, pct } = UI, M = Models, x2 = v => v.toFixed(2) + "x";
+let cur = M.VOL_TARGET;
+const draw = UI.svg($("curve"), 300, (w, h) => {
+  const top = Math.max(1, cur.cap), X = c => 44 + c * (w - 64), Y = v => h - 48 - v / top * (h - 68), at = c => M.volTarget({ ...cur, corr: c });
+  const line = (k, c, sw) => `<path d="${Array.from({ length: 51 }, (_, i) => (i ? "L" : "M") + X(i / 50) + " " + Y(at(i / 50)[k])).join("")}" fill="none" stroke="var(${c})" stroke-width="${sw}"/>`;
+  const now = at(cur.corr);
+  return [0, .25, .5, .75, 1].map(f => `<line x1="44" x2="${w}" y1="${Y(f * top)}" y2="${Y(f * top)}" stroke="var(--line)"/><text class="s" x="0" y="${Y(f * top) + 5}">${(f * top).toFixed(2)}x</text>`).join("") +
+    [0, .2, .4, .6, .8, 1].map(c => `<text class="s" x="${X(c)}" y="${h - 26}" text-anchor="middle">${c.toFixed(1)}</text>`).join("") + `<text class="s" x="${X(.5)}" y="${h - 4}" text-anchor="middle">Average correlation</text>` +
+    line("blind", "--mute", 2) + line("exposure", "--mark", 3) + `<circle cx="${X(cur.corr)}" cy="${Y(now.exposure)}" r="7" fill="var(--mark)"/><text class="b" x="${X(cur.corr)}" y="${Y(now.exposure) + 26}" text-anchor="middle" stroke="var(--bg)" stroke-width="4" paint-order="stroke">${x2(now.exposure)}</text>`;
+});
+UI.inputs($("inputs"), [
+  { key: "vol", label: "Stock volatility now", min: 10, max: 90, step: 1, scale: 100, post: "%" },
+  { key: "corr", label: "Average correlation now", min: 0, max: 1, step: 0.05 },
+  { key: "calmVol", label: "Stock volatility when calm", min: 10, max: 60, step: 1, scale: 100, post: "%" },
+  { key: "calmCorr", label: "Correlation when calm", min: 0, max: 1, step: 0.05 },
+  { key: "n", label: "Number of stocks", min: 2, max: 100, step: 1 },
+  { key: "cap", label: "Most exposure allowed", min: 0.5, max: 5, step: 0.5, post: "x" },
+], M.VOL_TARGET, i => {
+  cur = { ...i }; draw(); const r = M.volTarget(i);
+  UI.results($("res"), [["Exposure", x2(r.exposure)], ["If correlation is ignored", x2(r.blind)], ["Portfolio volatility, calm", pct(r.calm)], ["Portfolio volatility, now", pct(r.now)], ["Volatility after the cut", pct(r.risk)]]);
+  set(r.exposure, x2(r.exposure));
+});
+UI.bars($("factors"), [["Momentum", 3.94, "3.9%", true], ["Betting against beta", 3.71, "3.7%", true], ["Profitability (ROE)", 2.30, "2.3%", true], ["Value", .89, "0.9%"], ["Operating profit", .88, "0.9%"], ["Investment (q-factor)", .68, "0.7%"], ["Market", .49, "0.5%"], ["Investment (FF5)", .15, "0.2%"], ["Size", -.35, "(0.4%)"]]);
+$("factors").insertAdjacentHTML("afterbegin", '<p class="cap">Yearly alpha from volatility timing, by factor<span>No borrowing, one month of variance. Blue factors pass the paper’s test.</span></p>');
+UI.table($("alpha"), ["Yearly alpha", "Paper, five factors", "My 16 stocks"], [["Correlations as they moved", ["1.2%", "3.1%"], true], ["Correlations set to zero", ["0.6%", "(0.2%)"]], ["Correlations held constant", ["0.6%", "(0.5%)"]]]);
+}
+</script>
+</body>
+</html>

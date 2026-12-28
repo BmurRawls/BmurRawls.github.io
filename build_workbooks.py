@@ -233,6 +233,55 @@ def nv5():
     return wb, "nv5-merger-lbo-model.xlsx"
 
 
+def citi():
+    wb = Workbook(); wb.remove(wb.active)
+    s = Sheet(wb, "Citigroup", "Citigroup: forecast by business and residual income value",
+              "US$ billions except per share. Blue cells are inputs. 2026 starting values are analyst estimates from October 27, 2026, rounded; 2027 to 2030 assumptions are mine.",
+              {"A": 50, **{c: 12 for c in "BCDEFGHIJKL"}})
+    B = node("M.CITI_FC"); S = B["start"]; Y = "CDEF"
+    def years(row, first, n):
+        for k in range(n): s.put(f"{chr(66 + k)}{row}", first + k, "0", bold=True).alignment = Alignment(horizontal="right")
+    def row(r, label, base, f, fmt='#,##0.0_);(#,##0.0)', inp=False, bold=False, base_inp=False):
+        s.put(f"A{r}", label, bold=bold)
+        if base is not None: s.put(f"B{r}", base, fmt, base_inp, bold)
+        for k, c in enumerate(Y): s.put(f"{c}{r}", f[k] if isinstance(f, list) else f.format(c=c, p=chr(ord(c) - 1), k=k + 1), fmt, inp, bold)
+    s.section(4, "What if", "L")
+    for r, l, k, f in [(5, "Share of planned legacy savings delivered", "savings", "0%"), (6, "Core cost ratio in 2030, change", "costShift", "0.00%"), (7, "Card loss rate, change", "lossShift", "0.00%"), (8, "Services deposit growth, change", "depositShift", "0.00%"), (9, "Extra return for Citigroup's risk", "premium", "0.00%"), (10, "ROTCE from 2036 on", "longROTCE", "0.00%")]: s.line(r, l, B[k], f, True)
+    P = "0.00%"
+    s.section(12, "Assumptions", "L"); years(13, 2026, 5)
+    for r, l, k in [(14, "Services deposit growth", "depositGrowth"), (15, "Services deposit spread", "depositSpread"), (16, "Services fee growth", "feeGrowth"), (17, "Fixed income markets growth", "fixedGrowth"), (18, "Equity markets growth", "equityGrowth"), (19, "Investment banking growth", "bankingGrowth"), (20, "Corporate lending growth", "lendingGrowth"), (21, "Wealth client asset growth", "assetGrowth"), (22, "Wealth fee yield on average assets", "assetYield"), (23, "Wealth deposit growth", "wealthDepositGrowth"), (24, "Wealth deposit spread", "wealthSpread"), (25, "Card loan growth", "cardGrowth"), (26, "Card revenue yield", "cardYield"), (27, "Card loss rate", "cardLoss"), (28, "Core cost ratio", "costRatio"), (29, "Payout of earnings, dividends and buybacks", "payout")]:
+        row(r, l, None, B[k], P, True)
+    row(30, "Buyback price / tangible book", None, B["buybackMultiple"], '0.00"x"', True); row(31, "Dividend per share", None, B["dividend"], USD, True)
+    row(32, "Legacy and other costs, planned", S["otherCosts"], B["otherCosts"], '0.00', True, base_inp=True); row(33, "Other credit provisions", None, B["provisions"], '0.00', True); row(34, "Minority interests", None, B["minority"], '0.00', True)
+    s.section(36, "Drivers and revenue", "L"); years(37, 2026, 5)
+    for r, l, k, g in [(38, "Services deposits", "deposits", "14}+$B$8"), (39, "Services fees", "fees", "16}"), (40, "Fixed income markets", "fixed", "17}"), (41, "Equity markets", "equities", "18}"), (42, "Investment banking", "banking", "19}"), (43, "Corporate lending", "lending", "20}"), (44, "Wealth client assets", "assets", "21}"), (45, "Wealth deposits", "wealthDeposits", "23}"), (46, "Card loans", "cards", "25}")]:
+        row(r, l, S[k], "={p}" + str(r) + "*(1+{c}" + g.replace("}", "") + ")", '#,##0.0', base_inp=True)
+    row(47, "Other banking revenue", S["bankingOther"], "={p}47", '0.00', base_inp=True)
+    row(48, "Services revenue", S["servicesRevenue"], "={c}38*{c}15+{c}39", base_inp=True); row(49, "Markets revenue", "=B40+B41", "={c}40+{c}41"); row(50, "Banking revenue", "=B42+B43+B47", "={c}42+{c}43+{c}47")
+    row(51, "Wealth revenue", S["wealthRevenue"], "=AVERAGE({p}44,{c}44)*{c}22+{c}45*{c}24", base_inp=True); row(52, "Card revenue", S["cardRevenue"], "={c}46*{c}26", base_inp=True); row(53, "Legacy and other revenue", S["otherRevenue"], B["otherRevenue"], inp=True, base_inp=True)
+    row(54, "Total revenue", "=SUM(B48:B53)", "=SUM({c}48:{c}53)", bold=True)
+    s.section(56, "Earnings and returns", "L"); years(57, 2026, 5)
+    row(58, "Core costs", S["coreCosts"], "=SUM({c}48:{c}52)*({c}28+$B$6*{k}/4)", base_inp=True); row(59, "Legacy and other costs", "=B32", "=$B$32-$B$5*($B$32-{c}32)")
+    row(60, "Credit costs", S["provision"], "={c}46*({c}27+$B$7+$B$75)+{c}33", base_inp=True); row(61, "Reconciling items, held at the 2026 level", "=B62-(B54-B58-B59-B60)", "=$B$61", '0.00_);(0.00)')
+    row(62, "Pre-tax income", B["preTax2026"], "={c}54-{c}58-{c}59-{c}60+{c}61", base_inp=True); row(63, "Net income to common", None, "={c}62*(1-$B$73)-{c}34-$B$74", bold=True)
+    row(64, "Tangible common equity, year end", B["book"], "={p}64+{c}63*(1-{c}29)", base_inp=True); row(65, "Shares, year end (billions)", B["shares"], "={p}65-({c}63*{c}29-{c}31*{p}65)/({c}30*{p}64/{p}65)", '0.000', base_inp=True)
+    row(66, "Earnings per share", None, "={c}63/AVERAGE({p}65,{c}65)", USD); row(67, "ROTCE", None, "={c}63/AVERAGE({p}64,{c}64)", PCT, bold=True)
+    s.section(69, "Valuation inputs", "L")
+    for r, l, v, f in [(70, "Share price, October 27, 2026", B["price"], USD), (71, "Tangible book value per share, end of 2026", B["bookShare"], USD), (72, "Cost of equity before the extra return", "=5%+1.1*4.25%-0.5%", P), (73, "Tax rate", B["tax"], "0%"), (74, "Preferred dividends", B["preferred"], "0.00"), (75, "Card reserve build", B["cardReserve"], P), (76, "Long-run cost of equity", "=5%+1.124*4.25%-0.5%", P), (77, "Long-run growth", B["growth"], P), (78, "Years from the price date to the end of 2026", "=65/365", "0.000")]: s.line(r, l, v, f, True)
+    s.line(79, "Cost of equity", "=B72+B9", P)
+    s.section(81, "Ten years of residual income", "L"); years(82, 2027, 10)
+    for r, l in [(83, "ROTCE"), (84, "Growth in tangible equity"), (85, "Opening tangible equity"), (86, "Residual income"), (87, "Present value")]: s.put(f"A{r}", l)
+    for t in range(1, 11):
+        c, p = chr(65 + t), chr(64 + t)
+        s.put(f"{c}83", f"={chr(66 + t)}67" if t < 5 else f"=$E$83+($B$10-$E$83)*{t - 4}/6", PCT); s.put(f"{c}84", f"={chr(66 + t)}64/{c}64-1" if t < 5 else f"=$E$84+($B$77-$E$84)*{t - 4}/6", PCT)
+        s.put(f"{c}85", "=B64" if t == 1 else f"={p}85*(1+{p}84)", '#,##0.0'); s.put(f"{c}86", f"=({c}83-$B$79)*{c}85", '0.0_);(0.0)'); s.put(f"{c}87", f"={c}86/(1+$B$79)^{t}", '0.0_);(0.0)')
+    s.section(89, "Value", "L")
+    s.line(90, "Tangible equity, end of 2026", "=B64", '#,##0.0'); s.line(91, "Present value of ten years", "=SUM(B87:K87)", '#,##0.0'); s.line(92, "Present value after 2036", "=(B10-B76)*K85*(1+K84)/(B76-B77)/(1+B79)^10", '#,##0.0')
+    s.line(93, "Value per share today", "=SUM(B90:B92)/(1+B79)^B78/(B64/B71)", USD, bold=True); s.line(94, "Value compared with price", "=B93/B70-1", PCT)
+    s.ws.freeze_panes = "B4"
+    return wb, "citigroup-forecast-model.xlsx"
+
+
 def node(expr):
     js = f"const M=require('{ROOT}/models.js');console.log(JSON.stringify({expr}))"
     return json.loads(subprocess.check_output(["node", "-e", js]))
@@ -241,7 +290,7 @@ def node(expr):
 def main():
     out = ROOT
     with tempfile.TemporaryDirectory() as tmp:
-        for build in (merger, pioneer_nav, banks, nv5):
+        for build in (merger, pioneer_nav, banks, nv5, citi):
             wb, name = build()
             for ws in wb:
                 ws.freeze_panes = "B4"; ws.page_setup.orientation = "landscape"; ws.page_setup.fitToHeight = 0; ws.sheet_properties.pageSetUpPr.fitToPage = True
@@ -253,15 +302,17 @@ def main():
             subprocess.run(["soffice", "--headless", "--convert-to", "xlsx", "--outdir", str(out), f"{tmp}/{name}"], check=True, capture_output=True)
 
     book = {k: load_workbook(out / f, data_only=True) for k, f in {
-        "m": "exxonmobil-pioneer-merger-model.xlsx", "p": "pioneer-nav-model.xlsx", "b": "bank-residual-income-model.xlsx", "n": "nv5-merger-lbo-model.xlsx"}.items()}
-    J = node("""(()=>{const x=M.XOM_PXD,r=M.merger(x),p=M.nav(M.PXD_NAV),g=M.nv5Merger(M.NV5,M.NV5_DEAL),l=M.nv5LBO(M.NV5,M.NV5_LBO);
+        "m": "exxonmobil-pioneer-merger-model.xlsx", "p": "pioneer-nav-model.xlsx", "b": "bank-residual-income-model.xlsx", "n": "nv5-merger-lbo-model.xlsx", "c": "citigroup-forecast-model.xlsx"}.items()}
+    J = node("""(()=>{const x=M.XOM_PXD,r=M.merger(x),p=M.nav(M.PXD_NAV),g=M.nv5Merger(M.NV5,M.NV5_DEAL),l=M.nv5LBO(M.NV5,M.NV5_LBO),c=M.citiForecast(M.CITI_FC);
       return {m:[r.pfEPS,r.accretion,r.breakevenSynergies,r.newShares,M.merger({...x,premium:.35,synergies:4000}).accretion],
       p:[p.pvPDP,p.pvNew,-p.pvGNA,p.ev,p.perShare,p.rows[4].rate,p.rows[39].fcf,p.rows[0].ebitdax],
       b:[...Object.values(M.BANKS),{...M.BANKS.C,...M.CITI_VIEW}].map(k=>M.residualIncome(k,M.RI_BASE).value),
-      n:[g.newDebt,g.accretion,g.ownership,g.leverage,g.roic[4],l.sponsor,l.rows[3].debt,l.moic,l.irr,M.nv5MaxPrice(M.NV5,M.NV5_LBO,.2),M.nv5MaxPrice(M.NV5,M.NV5_LBO,.25)]}})()""")
+      n:[g.newDebt,g.accretion,g.ownership,g.leverage,g.roic[4],l.sponsor,l.rows[3].debt,l.moic,l.irr,M.nv5MaxPrice(M.NV5,M.NV5_LBO,.2),M.nv5MaxPrice(M.NV5,M.NV5_LBO,.25)],
+      c:[...c.years.map(y=>y.rotce),...c.years.map(y=>y.eps),c.years[3].revenue,c.years[3].costs,c.pv,c.terminal,c.value]}})()""")
     at = lambda k, sheet, cells: [book[k][sheet][c].value for c in cells.split()]
     X = {"m": at("m", "Merger model", "B43 B44 B45 B27 F57"), "p": at("p", "NAV", "B5 B6 B7 B8 B11 H24 M59 O20"), "b": at("b", "Residual income", "B56 C56 D56 E56 F56 G56 H56"),
-         "n": at("n", "Merger", "B11 B23 B24 B25 F30") + at("n", "LBO", "B11 E23 B30 B31 B32 B33")}
+         "n": at("n", "Merger", "B11 B23 B24 B25 F30") + at("n", "LBO", "B11 E23 B30 B31 B32 B33"),
+         "c": at("c", "Citigroup", "C67 D67 E67 F67 C66 D66 E66 F66 F54") + [sum(at("c", "Citigroup", "F58 F59"))] + at("c", "Citigroup", "B91 B92 B93")}
     errors = [f"{ws.title}!{c.coordinate}" for wb in book.values() for ws in wb for row in ws.iter_rows() for c in row if isinstance(c.value, str) and c.value.startswith("#")]
     assert not errors, errors
     n = 0

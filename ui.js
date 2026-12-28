@@ -107,5 +107,34 @@ window.UI = (() => {
     }).join("");
   });
 
-  return { $, num, pct, usd, bn, x, inputs, results, table, sens, bars, svg, field, waterfall };
+  /** Machined gauge: brushed dial, applied markers and a hand that turns to the live value.
+      o: {min, max, step, fmt, face, light, title, unit, mark, markText}. Returns set(value, text). */
+  function dial(host, o) {
+    const A = v => -132 + 264 * (Math.min(o.max, Math.max(o.min, v)) - o.min) / (o.max - o.min);
+    const id = host.id, n = Math.round((o.max - o.min) / o.step), turn = (v, body) => `<g transform="rotate(${A(v)})">${body}</g>`;
+    let ring = "";
+    for (let i = 0; i <= n * 5; i++) {
+      const v = o.min + i * o.step / 5, major = i % 5 === 0, a = A(v) * Math.PI / 180;
+      ring += turn(v, `<path d="M0-158V-${major ? 150 : 153}" stroke="var(--dt)" stroke-width="${major ? 1.4 : .7}" opacity="${major ? 1 : .7}"/>`);
+      if (!major) continue;
+      ring += turn(v, `<path d="M1.5-143h4.5v28h-4.5z" fill="#000" opacity=".28"/><path d="M-4-145h4v29h-4z" fill="url(#${id}h)"/><path d="M0-145h4v29h-4z" fill="url(#${id}l)"/>`);
+      ring += `<text class="n" x="${174 * Math.sin(a)}" y="${-174 * Math.cos(a) + 4}" text-anchor="middle">${o.fmt(v)}</text>`;
+    }
+    const mark = o.mark === undefined ? "" : turn(o.mark, '<path d="M-7.5-161h15L0-146z" fill="var(--signal)"/>');
+    host.className = "dial" + (o.light ? " light" : "");
+    host.style.setProperty("--face", o.face);
+    host.innerHTML = `<i class="bezel"></i><i class="ring"></i><i class="face"></i><svg viewBox="-200 -200 400 400" role="img" aria-label="${o.title}"><defs>
+      <linearGradient id="${id}h" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b9bec6"/></linearGradient>
+      <linearGradient id="${id}l" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#8b9099"/><stop offset="1" stop-color="#5d626b"/></linearGradient>
+      <radialGradient id="${id}c" cx=".38" cy=".32" r=".8"><stop stop-color="#fff"/><stop offset=".5" stop-color="#b4b9c1"/><stop offset="1" stop-color="#555a63"/></radialGradient></defs>
+      ${ring}${mark}<text class="t" y="54" text-anchor="middle">${o.title}</text><text class="v" y="99" text-anchor="middle"></text><text class="u" y="117" text-anchor="middle">${o.unit || ""}</text>
+      ${o.markText ? `<text class="m" y="138" text-anchor="middle">${o.markText}</text>` : ""}
+      <g class="hand sh"><path d="M-7 0L-2-136h4L7 0L4 36h-8z" fill="#000" opacity=".3"/></g>
+      <g class="hand"><path d="M-7 0L-1.6-136H0V36h-4z" fill="url(#${id}h)"/><path d="M7 0L1.6-136H0V36h4z" fill="url(#${id}l)"/><path d="M-1.6-112L0-128L1.6-112L2.6-46h-5.2z" fill="var(--signal)"/></g>
+      <circle cx="1.5" cy="2.5" r="13" opacity=".35"/><circle r="12" fill="url(#${id}c)"/><circle r="4" fill="#3b3f46"/></svg><i class="glass"></i>`;
+    const hands = host.querySelectorAll(".hand"), text = host.querySelector(".v");
+    return (v, t) => { hands.forEach(h => { h.style.transform = `${h.classList.contains("sh") ? "translate(3px, 5px) " : ""}rotate(${A(v)}deg)`; }); text.textContent = t || o.fmt(v); };
+  }
+
+  return { $, num, pct, usd, bn, x, inputs, results, table, sens, bars, svg, field, waterfall, dial };
 })();

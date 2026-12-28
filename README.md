@@ -15,6 +15,8 @@ Live site: [bmurrawls.github.io](https://bmurrawls.github.io)
 
 From the Student Managed Investment Fund course (FIN 4326), fall 2026. [All of them](https://bmurrawls.github.io/undergraduate.html).
 
+- [Citigroup forecast to 2030](https://bmurrawls.github.io/smif-citigroup-forecast.html), by business line ([Excel model](citigroup-forecast-model.xlsx))
+- [Volatility targeting in financials](https://bmurrawls.github.io/smif-volatility-targeting.html), a test of a 2026 research paper
 - [Frost Bank vs. Texas Capital](https://bmurrawls.github.io/smif-frost-texas-capital.html), with a live reverse residual income model
 - [Three financials stock ideas](https://bmurrawls.github.io/smif-three-financials.html): State Street, Citigroup, First Citizens
 - [Gator Capital manager review](https://bmurrawls.github.io/smif-gator-capital.html)
@@ -24,7 +26,7 @@ From the Student Managed Investment Fund course (FIN 4326), fall 2026. [All of t
 Plain HTML, CSS and JavaScript with no build step. Open `index.html` to run it.
 
 - `models.js` holds every model as a plain function, with inputs and sources in comments.
-- `ui.js` draws the inputs, tables and charts.
+- `ui.js` draws the gauges, inputs, tables and charts.
 - The `*-model.xlsx` files are the Excel versions. Blue cells are inputs, black cells are formulas.
 - `build_workbooks.py` builds the Excel files and checks them against `models.js`.
 

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Citigroup forecast to 2030</title>
+<meta name="claude:search" content="Student forecast of a large US bank, built business by business, with sliders for costs, card losses and deposit growth. A metal gauge on a dark ground shows the 2030 return, with tables and a line chart on a white page below. Also a bank earnings model, three-statement style forecast or valuation.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A forecast of Citigroup by business line to 2030, with a residual income valuation, built for the Student Managed Investment Fund course.">
+<meta property="og:title" content="Citigroup forecast to 2030">
+<meta property="og:description" content="A forecast of Citigroup by business line to 2030, with a residual income valuation, built for the Student Managed Investment Fund course.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a3be8'/%3E%3Cpath d='M8 23V15h4v8zm6 0V9h4v14zm6 0v-5h4v5z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<div class="stage">
+<header class="top"><nav aria-label="Projects"><a href="index.html#projects">Projects</a><a href="undergraduate.html">Undergraduate<span class="x"> Projects</span></a></nav><a class="mark" href="index.html">Brandon Murillo</a><nav aria-label="More"><a href="index.html#about">About</a><a href="https://github.com/BmurRawls">GitHub</a></nav></header>
+<div class="open"><div class="lead"><h1>Citigroup’s path to 15% runs through its old costs</h1><p>I forecast Citigroup business by business. Return on tangible equity (ROTCE) reaches 15.0% in 2030, and the shares are worth $163 against a $122.69 price in October 2026. The biggest lever I tested is spending on legacy businesses and the bank’s transformation, which has to fall by a third.</p><div class="btns"><a class="btn" href="citigroup-forecast-model.xlsx" download>Download the Excel model</a><a class="btn line" href="models.js">View the code</a></div></div><div class="turn"><div id="dial"></div></div></div>
+<dl class="facts"><div><dd>15.0%</dd><dt>ROTCE I forecast for 2030</dt></div><div><dd>9.9%</dd><dt>long-run ROTCE the October price implied</dt></div><div><dd>$163</dd><dt>value per share, 33% above the price</dt></div><div><dd>$18</dd><dt>earnings per share I forecast for 2029, against about $16 from analysts</dt></div></dl>
+</div>
+<div class="wrap">
+<section id="model"><h2>The model</h2><p class="soft" style="margin-top:12px">It opens on my forecast. Change one assumption to see what it does to returns and value.</p><div class="model"><form class="inputs" id="inputs" onsubmit="return false"></form><div class="out"><dl class="result" id="res"></dl>
+<div><p class="cap">Return on tangible equity<span>Blue is my forecast. Grey is the path that the October price implied.</span></p><div id="path" data-label="Line chart of my ROTCE forecast against the path implied by the share price, 2027 to 2036"></div></div>
+<div><p class="cap">Forecast by business</p><div class="scroll" id="tbl"></div></div></div></div></section>
+<section class="two"><div class="stack"><h2>What matters most</h2><p>I broke one assumption at a time and left the rest alone. Missing the planned cost savings does the most damage to 2030 returns. Slower deposit growth, the usual worry for a bank, does the least.</p><p>No single miss brings value down to the October price.</p></div><div class="scroll" id="tests"></div></section>
+<section class="two"><div class="stack"><h2>Why Citigroup and not its peers</h2><p>I ran the same test on Morgan Stanley and Goldman Sachs. Their prices already assume that returns stay about where analysts expect. Citigroup’s price assumes a fall of more than two points.</p><p>Put another way, investors want an extra 2.8 points of return a year to own Citigroup. They ask for none from the other two.</p></div><div class="scroll" id="peers"></div></section>
+<section class="two"><div class="stack"><h2>Method</h2><ul class="plain"><li>Revenue is volume times price for each business: deposits times spread, client assets times fee yield, card loans times yield.</li><li>Shares fall as buybacks are made at 1.30 to 1.45 times tangible book value.</li><li>Value is tangible book value plus ten years of residual income and a terminal value. After 2030, ROTCE moves to 14% by 2036.</li><li>Cost of equity is 10.2%. That is a 5% risk-free rate, a beta of 1.10, a 4.25% equity risk premium, a 0.5-point size credit and my own 1-point Citigroup premium.</li></ul></div><div class="stack"><h2>Limits</h2><ul class="plain"><li>The 2026 starting values are analyst estimates from October 27, 2026, rounded. They have not been updated.</li><li>The savings are management’s to deliver. I have no inside view of how fast the spending can stop.</li><li>The <a href="bank-residual-income.html">six-bank model</a> uses December prices and a shorter method, so it gives a lower value of $151.</li></ul></div></section>
+<section><h2>Sources</h2><ul class="plain small" style="margin-top:20px"><li>Student Managed Investment Fund (FIN 4326), Texas Tech University, fall 2026. The web version is rebuilt from my course workbook.</li><li><a href="https://www.sec.gov/Archives/edgar/data/0000831001/000110465926115323/c-ex99d1.htm">Citigroup third quarter 2026 results</a></li></ul></section>
+<section class="next"><p class="soft">Next undergraduate project</p><a href="smif-volatility-targeting.html">Volatility timing works when correlations move</a></section>
+</div>
+</main>
+<footer><div class="wrap small"><span>Brandon Murillo, Texas Tech University</span><span>Student work for education. Not investment advice.</span></div></footer>
+<script src="models.js"></script>
+<script src="ui.js"></script>
+<script>
+{
+const set = UI.dial(UI.$("dial"), { face: "#8a4a24", min:6,max:20,step:2,fmt:v=>v.toFixed(0)+"%",title:"Citigroup ROTCE",unit:"my forecast for 2030",mark:9.9,markText:"Marker: 9.9% in the price" });
+const { $, usd, pct, num } = UI, M = Models, B = M.CITI_FC, P = M.citiForecast(B);
+const consensus = [.125, .1255, .1232], implied = i => i < 3 ? consensus[i] : consensus[2] + (.0987 - consensus[2]) * (i - 2) / 7;
+let cur = P;
+const draw = UI.svg($("path"), 300, (w, h) => {
+  const X = i => 40 + i * (w - 62) / 9, Y = v => h - 34 - (v - .08) / .1 * (h - 54);
+  const line = (f, c, sw) => `<path d="${cur.path.map((y, i) => (i ? "L" : "M") + X(i) + " " + Y(f(y, i))).join("")}" fill="none" stroke="var(${c})" stroke-width="${sw}"/>`;
+  const end = cur.path[9].rotce;
+  return [.08, .10, .12, .14, .16, .18].map(v => `<line x1="40" x2="${w}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text class="s" x="0" y="${Y(v) + 5}">${Math.round(v * 100)}%</text>`).join("") +
+    line((y, i) => implied(i), "--mute", 2) + line(y => y.rotce, "--mark", 3) +
+    cur.path.map((y, i) => `<g data-tip="${y.year}: mine ${pct(y.rotce)}, price implies ${pct(implied(i))}"><rect x="${X(i) - (w - 62) / 18}" y="0" width="${(w - 62) / 9}" height="${h}" fill="transparent"/><circle cx="${X(i)}" cy="${Y(y.rotce)}" r="4" fill="var(--mark)"/></g>` + (w > 560 || i % 3 === 0 ? `<text class="s" x="${X(i)}" y="${h - 6}" text-anchor="middle">${y.year}</text>` : "")).join("") +
+    `<text class="b" x="${w - 22}" y="${Y(end) - 12}" text-anchor="end">Mine</text><text class="s" x="${w - 22}" y="${Y(.0987) + 22}" text-anchor="end">Implied by the price</text>`;
+});
+UI.inputs($("inputs"), [
+  { key: "savings", label: "Planned legacy savings delivered", min: 0, max: 120, step: 5, scale: 100, post: "%" },
+  { key: "costShift", label: "Core cost ratio in 2030, change", min: -3, max: 5, step: 0.25, scale: 100, post: "pt" },
+  { key: "lossShift", label: "Card loss rate, change", min: -1, max: 3, step: 0.1, scale: 100, post: "pt" },
+  { key: "depositShift", label: "Services deposit growth, change", min: -8, max: 4, step: 0.5, scale: 100, post: "pt" },
+  { key: "premium", label: "Extra return for Citigroup’s risk", min: 0, max: 4, step: 0.1, scale: 100, post: "%" },
+  { key: "longROTCE", label: "ROTCE from 2036 on", min: 8, max: 18, step: 0.25, scale: 100, post: "%" },
+], B, i => {
+  cur = M.citiForecast(i); draw();
+  const y = cur.years, last = y[3];
+  UI.results($("res"), [["Value per share", usd(cur.value, 0)], ["Share price, October 27", usd(B.price)], ["Value vs. price", pct(cur.upside)], ["ROTCE in 2030", pct(last.rotce)], ["Earnings per share, 2029", usd(y[2].eps)]]);
+  set(last.rotce * 100, pct(last.rotce));
+  const row = (l, k, t) => [l, y.map(v => num(v[k], 1)), t], neg = (l, k) => [l, y.map(v => num(-v[k], 1))];
+  UI.table($("tbl"), ["$ billions", ...y.map(v => v.year)], [row("Services", "services"), row("Markets", "markets"), row("Banking", "bank"), row("Wealth", "wealth"), row("US cards", "card"), row("Legacy and other", "other"), row("Revenue", "revenue", true), neg("Expenses", "costs"), neg("Credit costs", "credit"), row("Net income to common", "income", true), ["Earnings per share", y.map(v => usd(v.eps))], ["ROTCE", y.map(v => pct(v.rotce))]]);
+});
+const t = (l, x) => { const r = M.citiForecast({ ...B, ...x }); return [l, [pct(r.years[3].rotce), usd(r.value, 0)]]; };
+UI.table($("tests"), ["If this goes wrong", "ROTCE in 2030", "Value"], [t("Nothing: my forecast", {}), t("None of the planned savings arrive", { savings: 0 }), t("Core cost ratio ends 2 points higher", { costShift: .02 }), t("Card losses run 1 point higher", { lossShift: .01 }), t("Services deposits grow about half as fast", { depositShift: -.025 })]);
+UI.table($("peers"), ["October 27, 2026", "Citigroup", "Morgan Stanley", "Goldman Sachs"], [["ROTCE analysts expect in 2029", ["12.3%", "21.1%", "18.5%"]], ["Long-run ROTCE the price implies", ["9.9%", "21.3%", "18.5%"]], ["Extra yearly return investors want", ["2.8 pts", "none", "none"]], ["Price / tangible book, end of 2026", ["1.2x", "3.4x", "2.6x"]]]);
+}
+</script>
+</body>
+</html>

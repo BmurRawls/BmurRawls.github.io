@@ -12,29 +12,33 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a3be8'/%3E%3Cpath d='M8 23V15h4v8zm6 0V9h4v14zm6 0v-5h4v5z' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap top"><a href="index.html">Brandon Murillo</a><nav aria-label="Main"><a href="index.html#projects">Projects</a><a href="undergraduate.html">Undergraduate Projects</a><a href="index.html#about">About</a><a href="https://github.com/BmurRawls">GitHub</a></nav></header>
 <main id="main">
-<div class="wrap">
-<div class="lead"><h1>Pioneer’s wells were worth about what ExxonMobil paid</h1><p>I valued Pioneer Natural Resources well by well: the oil already flowing, then the locations still to be drilled. The result is $247 a share. ExxonMobil agreed to pay $253 in October 2023.</p><div class="btns"><a class="btn" href="pioneer-nav-model.xlsx" download>Download the Excel model</a><a class="btn line" href="models.js">View the code</a></div></div>
+<div class="stage">
+<header class="top"><nav aria-label="Projects"><a href="index.html#projects">Projects</a><a href="undergraduate.html">Undergraduate<span class="x"> Projects</span></a></nav><a class="mark" href="index.html">Brandon Murillo</a><nav aria-label="More"><a href="index.html#about">About</a><a href="https://github.com/BmurRawls">GitHub</a></nav></header>
+<div class="open"><div class="lead"><h1>Pioneer’s wells were worth about what ExxonMobil paid</h1><p>I valued Pioneer Natural Resources well by well: the oil already flowing, then the locations still to be drilled. The result is $247 a share. ExxonMobil agreed to pay $253 in October 2023.</p><div class="btns"><a class="btn" href="pioneer-nav-model.xlsx" download>Download the Excel model</a><a class="btn line" href="models.js">View the code</a></div></div><div class="turn"><div id="dial"></div></div></div>
 <dl class="facts"><div><dd>$247</dd><dt>NAV per share at a 10% discount rate</dt></div><div><dd>$253</dd><dt>ExxonMobil’s offer per share</dt></div><div><dd>56%</dd><dt>of well value comes from wells not yet drilled</dt></div><div><dd>$69</dd><dt>flat oil price at which NAV equals the offer</dt></div></dl>
+</div>
+<div class="wrap">
 <section id="model"><h2>The model</h2><p class="soft" style="margin-top:12px">The base case uses the futures strip and spending plan in the merger proxy through 2028.</p><div class="model"><form class="inputs" id="inputs" onsubmit="return false"></form><div class="out"><dl class="result" id="res"></dl>
 <figure><figcaption>Production, thousand boe per day<span>Dots show management’s own forecast for 2024 to 2028.</span></figcaption><div id="prod" data-label="Bar chart of yearly production from existing and new wells"></div></figure>
 <div><p class="cap">NAV per share<span>Shaded cells are at or above the $253 offer. The outlined cell is closest to your inputs.</span></p><div class="scroll" id="s1"></div></div>
 <div><p class="cap">Where the value comes from</p><div id="parts"></div></div></div></div></section><section><h2>Forecast</h2><div class="scroll" id="tbl" style="margin-top:20px"></div></section>
 <section><h2>What I take from it</h2><div class="notes"><div><h3>The price was full, not reckless</h3><p>NAV sits $6 below the offer. Goldman Sachs, advising Pioneer, published a discounted cash flow range of $207 to $262 a share in the merger proxy, so my number falls inside it.</p></div><div><h3>ExxonMobil bought inventory</h3><p>Wells already producing cover less than half of the enterprise value paid. The case for the deal rests on two decades of drilling and on drilling it more cheaply than Pioneer could alone.</p></div><div><h3>Oil does most of the work</h3><p>Each $5 change in the oil price after 2028 moves NAV by about $23 a share. That is nearly four times the gap between my NAV and the offer.</p></div></div></section><section class="two"><div class="stack"><h2>Method</h2><ul class="plain"><li>Existing wells follow an Arps hyperbolic decline. I solve for the decline rate so that 40 years of output equals the 2,227 million boe of developed reserves in the 10-K.</li><li>New wells use one average well, fitted so that total production stays within 1% of management’s forecast each year. Wells drilled after ten years recover 75% as much.</li><li>Prices are the October 2, 2023 strip, then flat. Realized prices, operating costs and production taxes are 2023 actuals.</li><li>Cash flows are taxed at 22% and discounted at 10% from mid-year. Net debt of $4.6 billion comes off at the end.</li><li>As a check, existing wells are worth $28.5 billion here. The SEC standardized measure for proved reserves was $27.5 billion.</li></ul></div><div class="stack"><h2>Limits</h2><ul class="plain"><li>Inventory life, cost per well and the quality step-down are my assumptions. The company does not report them in this form.</li><li>Drilling spend is deducted for tax when spent, which is slightly generous.</li><li>Closing and abandonment costs (about $1.0 billion before discounting) are left out.</li><li>EBITDAX runs 2% to 7% above management’s forecast.</li></ul></div></section><section><h2>Sources</h2><ul class="plain small" style="margin-top:20px"><li><a href="https://www.sec.gov/Archives/edgar/data/1038357/000103835724000020/pxd-20231231.htm">Pioneer 2023 Form 10-K</a>: reserves and standardized measure</li><li><a href="https://www.sec.gov/Archives/edgar/data/1038357/000103835724000019/earningsreleaseex20231231.htm">Pioneer Q4 2023 results</a>: volumes, realized prices, unit costs, debt</li><li><a href="https://www.sec.gov/Archives/edgar/data/34088/000119312523281591/d558467ds4.htm">ExxonMobil Form S-4</a>: strip prices, management forecast and the Goldman Sachs analysis</li><li><a href="https://corporate.exxonmobil.com/news/news-releases/2023/1011_ExxonMobil-announces-merger-with-Pioneer-Natural-Resources-in-an-all-stock-transaction">Merger announcement, October 11, 2023</a></li></ul></section>
-<section><h2>Next project</h2><p style="margin-top:12px;font-size:20px"><a href="exxon-pioneer-merger.html">Did the deal add to ExxonMobil’s earnings?</a></p></section>
+<section class="next"><p class="soft">Next project</p><a href="exxon-pioneer-merger.html">Did the deal add to ExxonMobil’s earnings?</a></section>
 </div>
 </main>
-<footer><div class="wrap small soft"><span>Brandon Murillo, Texas Tech University</span><span>Student work for education. Not investment advice.</span></div></footer>
+<footer><div class="wrap small"><span>Brandon Murillo, Texas Tech University</span><span>Student work for education. Not investment advice.</span></div></footer>
 <script src="models.js"></script>
 <script src="ui.js"></script>
 <script>
 {
+const set = UI.dial(UI.$("dial"), { face: "#14386e", min:100,max:400,step:50,fmt:v=>"$"+Math.round(v),title:"Net asset value",unit:"per Pioneer share",mark:253,markText:"Marker: $253 paid" });
+set(247);
 const { $, num, usd, bn } = UI, M = Models, base = M.PXD_NAV, plan = [772, 827, 884, 949, 1022];
 let cur = M.nav(base);
 const drawProd = UI.svg($("prod"), 300, (w, h) => {
@@ -57,6 +61,7 @@ UI.inputs($("inputs"), [
 ], { ...base, wtiShift: 0 }, i => {
   cur = M.nav(i);
   UI.results($("res"), [["NAV per share", usd(cur.perShare, 0)], ["Offer / NAV", (253 / cur.perShare).toFixed(2) + "x"], ["Enterprise value", bn(cur.ev)], ["Recovery per new well", cur.wellEUR.toFixed(2) + " mmboe"], ["Flat oil price that supports $253", usd(M.navBreakevenWTI(i, 253), 0)]]);
+  set(cur.perShare);
   drawProd();
   const cols = [45, 55, 65, 75, 85], rows = [.08, .09, .10, .11, .12], nc = near(cols, i.longWTI), nr = near(rows, i.discount);
   UI.sens($("s1"), { corner: "Discount rate, by oil from 2029", cols, rows, colFmt: v => "$" + v, rowFmt: v => (v * 100).toFixed(0) + "%", f: (c, r) => M.nav({ ...i, longWTI: c, discount: r }).perShare, fmt: v => usd(v, 0), hit: v => v >= 253, now: (c, r) => c === nc && r === nr });
