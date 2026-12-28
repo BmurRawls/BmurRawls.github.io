@@ -13,14 +13,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@700&display=swap">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap top"><a href="../index.html">Brandon Murillo</a><nav aria-label="Main"><a href="../index.html#projects">Projects</a><a href="../undergraduate.html">Undergraduate Projects</a><a href="../index.html#about">About</a><a href="https://github.com/BmurRawls">GitHub</a></nav></header>
+<header class="wrap top"><a href="index.html">Brandon Murillo</a><nav aria-label="Main"><a href="index.html#projects">Projects</a><a href="undergraduate.html">Undergraduate Projects</a><a href="index.html#about">About</a><a href="https://github.com/BmurRawls">GitHub</a></nav></header>
 <main id="main">
 <div class="wrap">
-<div class="lead"><h1>Early exercise is worth real money on American puts</h1><p>Most listed stock options can be exercised early, but the Black-Scholes formula assumes they cannot. This tool prices both and shows the gap.</p><div class="btns"><a class="btn line" href="../assets/models.js">View the code</a></div></div>
+<div class="lead"><h1>Early exercise is worth real money on American puts</h1><p>Most listed stock options can be exercised early, but the Black-Scholes formula assumes they cannot. This tool prices both and shows the gap.</p><div class="btns"><a class="btn line" href="models.js">View the code</a></div></div>
 <dl class="facts"><div><dd>$13.75</dd><dt>American put, one year, stock $100, strike $110</dt></div><div><dd>$12.66</dd><dt>the same put without early exercise</dt></div><div><dd>500</dd><dt>steps in the American option tree</dt></div></dl>
 <section id="model"><h2>The pricer</h2><p class="soft" style="margin-top:12px">Start with the put, then switch to a call with no dividend. The gap disappears.</p><div class="model"><form class="inputs" id="inputs" onsubmit="return false"></form><div class="out"><dl class="result" id="res"></dl>
 <figure><figcaption>Profit at expiry and value today<span>Per share, for a buyer who pays the American price.</span></figcaption><div id="pay" data-label="Line chart of option value today and profit at expiry against stock price"></div></figure>
@@ -30,8 +30,8 @@
 </div>
 </main>
 <footer><div class="wrap small soft"><span>Brandon Murillo, Texas Tech University</span><span>Student work for education. Not investment advice.</span></div></footer>
-<script src="../assets/models.js"></script>
-<script src="../assets/ui.js"></script>
+<script src="models.js"></script>
+<script src="ui.js"></script>
 <script>
 {
 const { $, usd, num } = UI, M = Models;

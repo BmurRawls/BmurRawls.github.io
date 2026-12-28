@@ -1,13 +1,13 @@
 """Build the Excel models with live formulas, recalculate them with LibreOffice,
-and check that they agree with assets/models.js.
+and check that they agree with models.js.
 
-Usage: python3 tools/build_workbooks.py   (needs openpyxl, LibreOffice and Node)
+Usage: python3 build_workbooks.py   (needs openpyxl, LibreOffice and Node)
 """
 import json, pathlib, subprocess, tempfile
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__file__).resolve().parent
 BLUE, INK = "0000FF", "111318"
 HEAD = PatternFill("solid", fgColor="1A3BE8")
 INPUT = PatternFill("solid", fgColor="EEF1FF")
@@ -234,12 +234,12 @@ def nv5():
 
 
 def node(expr):
-    js = f"const M=require('{ROOT}/assets/models.js');console.log(JSON.stringify({expr}))"
+    js = f"const M=require('{ROOT}/models.js');console.log(JSON.stringify({expr}))"
     return json.loads(subprocess.check_output(["node", "-e", js]))
 
 
 def main():
-    out = ROOT / "models"; out.mkdir(exist_ok=True)
+    out = ROOT
     with tempfile.TemporaryDirectory() as tmp:
         for build in (merger, pioneer_nav, banks, nv5):
             wb, name = build()

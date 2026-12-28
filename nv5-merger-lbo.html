@@ -13,14 +13,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@700&display=swap">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap top"><a href="../index.html">Brandon Murillo</a><nav aria-label="Main"><a href="../index.html#projects">Projects</a><a href="../undergraduate.html">Undergraduate Projects</a><a href="../index.html#about">About</a><a href="https://github.com/BmurRawls">GitHub</a></nav></header>
+<header class="wrap top"><a href="index.html">Brandon Murillo</a><nav aria-label="Main"><a href="index.html#projects">Projects</a><a href="undergraduate.html">Undergraduate Projects</a><a href="index.html#about">About</a><a href="https://github.com/BmurRawls">GitHub</a></nav></header>
 <main id="main">
 <div class="wrap">
-<div class="lead"><h1>A sponsor could match the NV5 bid only if the whole plan came true</h1><p>Acuren agreed to buy NV5, an engineering and testing firm, for $23.00 a share in May 2025. I looked at the same price from two seats: the strategic buyer that won, and a private equity sponsor deciding whether to top it.</p><div class="btns"><a class="btn" href="../models/nv5-merger-lbo-model.xlsx" download>Download the Excel model</a><a class="btn line" href="../assets/models.js">View the code</a></div></div>
+<div class="lead"><h1>A sponsor could match the NV5 bid only if the whole plan came true</h1><p>Acuren agreed to buy NV5, an engineering and testing firm, for $23.00 a share in May 2025. I looked at the same price from two seats: the strategic buyer that won, and a private equity sponsor deciding whether to top it.</p><div class="btns"><a class="btn" href="nv5-merger-lbo-model.xlsx" download>Download the Excel model</a><a class="btn line" href="models.js">View the code</a></div></div>
 <dl class="facts"><div><dd>10.3x</dd><dt>2025E EBITDA paid, before synergies</dt></div><div><dd>10.4%</dd><dt>return on invested capital by 2029, up from 7.1%</dt></div><div><dd>20.4%</dd><dt>sponsor IRR at $23 if management’s plan is met</dt></div><div><dd>$21.47</dd><dt>most a sponsor could pay for 20% if 75% of the growth arrives</dt></div></dl>
 <section id="model"><h2>The model</h2><p class="soft" style="margin-top:12px">Changing the offer price moves both cases at once.</p><div class="model"><form class="inputs" id="inputs" onsubmit="return false"></form><div class="out"><div><h3>If Acuren buys it</h3><dl class="result" id="r1" style="margin-top:14px"></dl></div>
 <figure><figcaption>Return on the price paid, by year<span>After-tax operating profit with synergies over price plus fees. The line marks a 10% hurdle.</span></figcaption><div id="roic" data-label="Bar chart of return on invested capital by year"></div></figure>
@@ -34,8 +34,8 @@
 </div>
 </main>
 <footer><div class="wrap small soft"><span>Brandon Murillo, Texas Tech University</span><span>Student work for education. Not investment advice.</span></div></footer>
-<script src="../assets/models.js"></script>
-<script src="../assets/ui.js"></script>
+<script src="models.js"></script>
+<script src="ui.js"></script>
 <script>
 {
 const { $, num, usd, pct, x } = UI, M = Models, N = M.NV5;

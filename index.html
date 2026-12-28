@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@700&display=swap">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,24 +23,24 @@
 <div class="who"><h1>Brandon Murillo</h1><p>I am a finance student at Texas Tech’s Rawls College of Business. I build valuation and merger models on real deals in energy, banks and engineering services.</p><div class="btns"><a class="btn" href="#projects">See the projects</a><a class="btn line" href="https://github.com/BmurRawls">GitHub</a></div></div>
 <div class="live"><h2>What was Pioneer worth when ExxonMobil paid $253 a share?</h2><div><div class="big" id="big">$247</div><p id="say">My net asset value per share, $6 below the price paid.</p></div>
 <div class="sl"><label for="oil">Oil price from 2029<output id="oil-o">$65</output><input type="range" id="oil" min="45" max="90" step="1" value="65"></label><label for="disc">Discount rate<output id="disc-o">10.0%</output><input type="range" id="disc" min="7" max="14" step="0.5" value="10"></label><label for="inv">Years of drilling left<output id="inv-o">20</output><input type="range" id="inv" min="5" max="25" step="1" value="20"></label></div>
-<p class="small"><a href="projects/pioneer-nav.html">Open the full model</a></p></div>
+<p class="small"><a href="pioneer-nav.html">Open the full model</a></p></div>
 </div>
 <div class="wrap">
 <section id="projects"><h2>Projects</h2><p class="soft" style="margin-top:12px">Every model runs in the page. Anything in blue is an input you can change, as in a banker’s spreadsheet. The four deal and valuation models also come as Excel files with live formulas.</p>
 <ul class="work">
-<li><div><h3><a href="projects/pioneer-nav.html">Pioneer’s wells were worth about what ExxonMobil paid</a></h3><p>A net asset value model of Pioneer Natural Resources, built from its reserves, decline curves and drilling plan.</p><span class="small soft">Oil and gas, NAV</span></div><div id="v1"></div></li>
-<li><div><h3><a href="projects/exxon-pioneer-merger.html">ExxonMobil needed about $400 million of synergies to break even</a></h3><p>An accretion and dilution model of the $59.5 billion all-stock deal, with and without purchase accounting.</p><span class="small soft">Oil and gas, merger model</span></div><div id="v2"></div></li>
-<li><div><h3><a href="projects/bank-residual-income.html">Citigroup is priced as if its returns stop improving</a></h3><p>A residual income model of Citigroup, with five other large XLF banks for comparison.</p><span class="small soft">Financials, residual income</span></div><div id="v3"></div></li>
-<li><div><h3><a href="projects/nv5-merger-lbo.html">A sponsor could match the NV5 bid only if the whole plan came true</a></h3><p>Acuren’s $1.7 billion purchase of the engineering firm NV5, seen as a merger and as a leveraged buyout.</p><span class="small soft">Engineering services, merger model and LBO</span></div><div id="v4"></div></li>
-<li><div><h3><a href="projects/options-lab.html">Early exercise is worth real money on American puts</a></h3><p>An option pricer with Greeks, an American option tree and a delta surface you can turn.</p><span class="small soft">Markets, option pricing</span></div><div id="v5"></div></li>
+<li><div><h3><a href="pioneer-nav.html">Pioneer’s wells were worth about what ExxonMobil paid</a></h3><p>A net asset value model of Pioneer Natural Resources, built from its reserves, decline curves and drilling plan.</p><span class="small soft">Oil and gas, NAV</span></div><div id="v1"></div></li>
+<li><div><h3><a href="exxon-pioneer-merger.html">ExxonMobil needed about $400 million of synergies to break even</a></h3><p>An accretion and dilution model of the $59.5 billion all-stock deal, with and without purchase accounting.</p><span class="small soft">Oil and gas, merger model</span></div><div id="v2"></div></li>
+<li><div><h3><a href="bank-residual-income.html">Citigroup is priced as if its returns stop improving</a></h3><p>A residual income model of Citigroup, with five other large XLF banks for comparison.</p><span class="small soft">Financials, residual income</span></div><div id="v3"></div></li>
+<li><div><h3><a href="nv5-merger-lbo.html">A sponsor could match the NV5 bid only if the whole plan came true</a></h3><p>Acuren’s $1.7 billion purchase of the engineering firm NV5, seen as a merger and as a leveraged buyout.</p><span class="small soft">Engineering services, merger model and LBO</span></div><div id="v4"></div></li>
+<li><div><h3><a href="options-lab.html">Early exercise is worth real money on American puts</a></h3><p>An option pricer with Greeks, an American option tree and a delta surface you can turn.</p><span class="small soft">Markets, option pricing</span></div><div id="v5"></div></li>
 </ul><p style="margin-top:8px">More work from the Student Managed Investment Fund course is under <a href="undergraduate.html">Undergraduate Projects</a>.</p></section>
 <section id="about" class="two"><div class="stack"><h2>About</h2><p>I study finance at the Rawls College of Business, Texas Tech University. My coursework includes Investments, Financial Statement Analysis and the Student Managed Investment Fund.</p><p>I am interested in investment banking and M&amp;A, with a focus on energy, financials and engineering services.</p></div>
 <div class="stack"><h2>How the models are checked</h2><p>Inputs come from SEC filings and company releases, and each project page links to them. Assumptions of my own are marked as assumptions.</p><p>Automated tests confirm that the models reproduce the announced deal terms, that debt schedules roll forward and that the option prices match known benchmarks. The Excel files and the web models give the same answers.</p><p><a href="https://github.com/BmurRawls/BmurRawls.github.io">See the code and tests on GitHub</a></p></div></section>
 </div>
 </main>
 <footer><div class="wrap small soft"><span>Brandon Murillo, Texas Tech University</span><span>Student work for education. Not investment advice.</span></div></footer>
-<script src="assets/models.js"></script>
-<script src="assets/ui.js"></script>
+<script src="models.js"></script>
+<script src="ui.js"></script>
 <script>
 {
 const { $, usd, num, bars } = UI, M = Models;

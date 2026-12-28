@@ -13,14 +13,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@700&display=swap">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap top"><a href="../index.html">Brandon Murillo</a><nav aria-label="Main"><a href="../index.html#projects">Projects</a><a href="../undergraduate.html">Undergraduate Projects</a><a href="../index.html#about">About</a><a href="https://github.com/BmurRawls">GitHub</a></nav></header>
+<header class="wrap top"><a href="index.html">Brandon Murillo</a><nav aria-label="Main"><a href="index.html#projects">Projects</a><a href="undergraduate.html">Undergraduate Projects</a><a href="index.html#about">About</a><a href="https://github.com/BmurRawls">GitHub</a></nav></header>
 <main id="main">
 <div class="wrap">
-<div class="lead"><h1>Frost Bank’s price assumes its margin will shrink</h1><p>I recommended that the student fund replace Texas Capital with Frost Bank. At $150 in October 2026, Frost’s price implied that its adjusted pre-tax margin falls from 46% to 38% by 2036. I expect 42%, which makes the shares worth $162.</p><div class="btns"><a class="btn line" href="../assets/models.js">View the code</a></div></div>
+<div class="lead"><h1>Frost Bank’s price assumes its margin will shrink</h1><p>I recommended that the student fund replace Texas Capital with Frost Bank. At $150 in October 2026, Frost’s price implied that its adjusted pre-tax margin falls from 46% to 38% by 2036. I expect 42%, which makes the shares worth $162.</p><div class="btns"><a class="btn line" href="models.js">View the code</a></div></div>
 <dl class="facts"><div><dd>$162</dd><dt>my value per share, against a $150 price</dt></div><div><dd>37.6%</dd><dt>2036 margin the price implied, against my 42%</dt></div><div><dd>15.4%</dd><dt>Frost’s return on equity, second quarter 2026</dt></div><div><dd>9.6%</dd><dt>Texas Capital’s return on equity, same quarter</dt></div></dl>
 <section id="model"><h2>The model</h2><p class="soft" style="margin-top:12px">Start from my case, then lower the 2036 margin until value meets the $150.24 price.</p><div class="model"><form class="inputs" id="inputs" onsubmit="return false"></form><div class="out"><dl class="result" id="res"></dl>
 <div><p class="cap">Value per share by cost of equity and 2036 margin<span>Shaded cells are at or above the October price.</span></p><div class="scroll" id="s1"></div></div>
@@ -30,8 +30,8 @@
 </div>
 </main>
 <footer><div class="wrap small soft"><span>Brandon Murillo, Texas Tech University</span><span>Student work for education. Not investment advice.</span></div></footer>
-<script src="../assets/models.js"></script>
-<script src="../assets/ui.js"></script>
+<script src="models.js"></script>
+<script src="ui.js"></script>
 <script>
 {
 const { $, usd, pct, num } = UI, M = Models, F = M.FROST;

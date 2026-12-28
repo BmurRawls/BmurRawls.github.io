@@ -1,7 +1,7 @@
 // Run with: node --test
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const M = require("../assets/models.js");
+const M = require("./models.js");
 const near = (a, b, tol) => assert.ok(Math.abs(a - b) <= tol, `${a} is not within ${tol} of ${b}`);
 
 test("merger: announced ExxonMobil / Pioneer terms are reproduced", () => {

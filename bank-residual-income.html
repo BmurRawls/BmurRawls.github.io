@@ -13,14 +13,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@700&display=swap">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap top"><a href="../index.html">Brandon Murillo</a><nav aria-label="Main"><a href="../index.html#projects">Projects</a><a href="../undergraduate.html">Undergraduate Projects</a><a href="../index.html#about">About</a><a href="https://github.com/BmurRawls">GitHub</a></nav></header>
+<header class="wrap top"><a href="index.html">Brandon Murillo</a><nav aria-label="Main"><a href="index.html#projects">Projects</a><a href="undergraduate.html">Undergraduate Projects</a><a href="index.html#about">About</a><a href="https://github.com/BmurRawls">GitHub</a></nav></header>
 <main id="main">
 <div class="wrap">
-<div class="lead"><h1>Citigroup is priced as if its returns stop improving</h1><p>At $112, Citigroup’s price needs an 11.0% return on tangible equity (ROTCE), held flat. It earned 11.5% last quarter, and I expect 15% by 2030. On that forecast a residual income model values the shares at $151. I run the same test on the five other large banks in the XLF fund.</p><div class="btns"><a class="btn" href="../models/bank-residual-income-model.xlsx" download>Download the Excel model</a><a class="btn line" href="../assets/models.js">View the code</a></div></div>
+<div class="lead"><h1>Citigroup is priced as if its returns stop improving</h1><p>At $112, Citigroup’s price needs an 11.0% return on tangible equity (ROTCE), held flat. It earned 11.5% last quarter, and I expect 15% by 2030. On that forecast a residual income model values the shares at $151. I run the same test on the five other large banks in the XLF fund.</p><div class="btns"><a class="btn" href="bank-residual-income-model.xlsx" download>Download the Excel model</a><a class="btn line" href="models.js">View the code</a></div></div>
 <dl class="facts"><div><dd>11.0%</dd><dt>flat ROTCE that Citigroup’s price implies</dt></div><div><dd>11.5%</dd><dt>ROTCE reported for the third quarter of 2026</dt></div><div><dd>15.0%</dd><dt>ROTCE I expect by 2030, the top of management’s 14% to 15% goal</dt></div><div><dd>$151</dd><dt>value per share on my forecast, against a $112.22 price</dt></div></dl>
 <section id="model"><h2>The model</h2><p class="soft" style="margin-top:12px">Citigroup opens on my forecast. The other five banks open with today’s expected return held flat.</p><div class="model"><form class="inputs" id="inputs" onsubmit="return false"></form><div class="out"><dl class="result" id="res"></dl>
 <figure><figcaption>From tangible book value to value per share</figcaption><div id="fall" data-label="Waterfall chart from tangible book value to value per share"></div></figure>
@@ -31,8 +31,8 @@
 </div>
 </main>
 <footer><div class="wrap small soft"><span>Brandon Murillo, Texas Tech University</span><span>Student work for education. Not investment advice.</span></div></footer>
-<script src="../assets/models.js"></script>
-<script src="../assets/ui.js"></script>
+<script src="models.js"></script>
+<script src="ui.js"></script>
 <script>
 {
 const { $, num, usd, pct } = UI, M = Models, B = M.BANKS;
