@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Undergraduate Projects | Brandon Murillo</title>
+<meta name="claude:search" content="List of a finance student’s investment fund course projects: bank stock memos, a sector review and a hedge fund manager review. Each entry has a finding, a short description and a small bar chart. White page with blue highlights. Also student research, stock pitch or coursework gallery.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Research memos and presentations by Brandon Murillo for the Student Managed Investment Fund course at Texas Tech University.">
+<meta property="og:title" content="Undergraduate Projects | Brandon Murillo">
+<meta property="og:description" content="Research memos and presentations by Brandon Murillo for the Student Managed Investment Fund course at Texas Tech University.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a3be8'/%3E%3Cpath d='M8 23V15h4v8zm6 0V9h4v14zm6 0v-5h4v5z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top"><a href="index.html">Brandon Murillo</a><nav aria-label="Main"><a href="index.html#projects">Projects</a><a href="undergraduate.html">Undergraduate Projects</a><a href="index.html#about">About</a><a href="https://github.com/BmurRawls">GitHub</a></nav></header>
+<main id="main">
+<div class="wrap"><div class="lead"><h1>Undergraduate Projects</h1><p>Research for the Student Managed Investment Fund course at Texas Tech in fall 2026. All of it covers financial stocks.</p></div><section id="projects" style="padding-top:24px"><ul class="work"><li><div><h3><a href="projects/smif-frost-texas-capital.html">Frost Bank’s price assumes its margin will shrink</a></h3><p>A company comparison that recommends Frost Bank over Texas Capital. The valuation runs in the page.</p><span class="small soft">Company comparison memo, October 2026</span></div><div id="u1"></div></li><li><div><h3><a href="projects/smif-three-financials.html">Three bank stocks where I disagree with the market</a></h3><p>Short pitches for State Street, Citigroup and First Citizens, ranked on three tests.</p><span class="small soft">Stock pitch memo, November 2026</span></div><div id="u2"></div></li><li><div><h3><a href="projects/smif-gator-capital.html">Gator Capital’s edge is patience with complexity</a></h3><p>A review of Derek Pilecki’s financials-focused hedge fund, with one holding I like and one I would avoid.</p><span class="small soft">Manager review, fall 2026</span></div><div id="u4"></div></li><li><div><h3><a href="projects/bank-residual-income.html">Citigroup is priced as if its returns stop improving</a></h3><p>My Citigroup view from the course, rebuilt as a live model against five other large banks.</p><span class="small soft">Residual income model</span></div><div id="u5"></div></li></ul></section></div>
+</main>
+<footer><div class="wrap small soft"><span>Brandon Murillo, Texas Tech University</span><span>Student work for education. Not investment advice.</span></div></footer>
+<script src="assets/models.js"></script>
+<script src="assets/ui.js"></script>
+<script>
+{
+const { $, usd, bars } = UI, M = Models, F = M.FROST;
+const put = (id, cap, rows) => { bars($(id), rows); $(id).insertAdjacentHTML("afterbegin", `<p class="cap">${cap}</p>`); };
+const mine = M.frostRI(F).value, bear = M.frostRI({ ...F, ke: 0.0942 }).value;
+put("u1", "Frost Bank, per share", [["Share price", F.price, usd(F.price, 0)], ["My value", mine, usd(mine, 0), true], ["Bear case", bear, usd(bear, 0)]]);
+put("u2", "Tests passed, out of three", [["State Street", 3, "3", true], ["Citigroup", 2, "2"], ["First Citizens", 1, "1"]]);
+put("u4", "Largest holdings, June 2026", [["Robinhood", 8.8, "8.8%"], ["Compass", 7.2, "7.2%"], ["First Citizens", 4.0, "4.0%", true], ["UMB Financial", 4.0, "4.0%"], ["UBS", 3.7, "3.7%"]]);
+const C = M.BANKS.C, v = M.residualIncome({ ...C, ...M.CITI_VIEW }, M.RI_BASE).value;
+put("u5", "Citigroup, per share", [["Share price", C.price, usd(C.price, 0)], ["My value", v, usd(v, 0), true]]);
+}
+</script>
+</body>
+</html>
