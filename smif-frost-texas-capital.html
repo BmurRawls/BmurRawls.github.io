@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Frost Bank vs. Texas Capital</title>
+<meta name="claude:search" content="Student memo comparing two Texas banks, with a live reverse residual income model of Frost Bank. The reader changes margin and cost of equity and sees value per share. White page with blue inputs. Also a bank stock pitch, company comparison or reverse valuation tool.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A reverse residual income comparison of Cullen/Frost and Texas Capital, written for the Student Managed Investment Fund course.">
+<meta property="og:title" content="Frost Bank vs. Texas Capital">
+<meta property="og:description" content="A reverse residual income comparison of Cullen/Frost and Texas Capital, written for the Student Managed Investment Fund course.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a3be8'/%3E%3Cpath d='M8 23V15h4v8zm6 0V9h4v14zm6 0v-5h4v5z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top"><a href="../index.html">Brandon Murillo</a><nav aria-label="Main"><a href="../index.html#projects">Projects</a><a href="../undergraduate.html">Undergraduate Projects</a><a href="../index.html#about">About</a><a href="https://github.com/BmurRawls">GitHub</a></nav></header>
+<main id="main">
+<div class="wrap">
+<div class="lead"><h1>Frost Bank’s price assumes its margin will shrink</h1><p>I recommended that the student fund replace Texas Capital with Frost Bank. At $150 in October 2026, Frost’s price implied that its adjusted pre-tax margin falls from 46% to 38% by 2036. I expect 42%, which makes the shares worth $162.</p><div class="btns"><a class="btn line" href="../assets/models.js">View the code</a></div></div>
+<dl class="facts"><div><dd>$162</dd><dt>my value per share, against a $150 price</dt></div><div><dd>37.6%</dd><dt>2036 margin the price implied, against my 42%</dt></div><div><dd>15.4%</dd><dt>Frost’s return on equity, second quarter 2026</dt></div><div><dd>9.6%</dd><dt>Texas Capital’s return on equity, same quarter</dt></div></dl>
+<section id="model"><h2>The model</h2><p class="soft" style="margin-top:12px">Start from my case, then lower the 2036 margin until value meets the $150.24 price.</p><div class="model"><form class="inputs" id="inputs" onsubmit="return false"></form><div class="out"><dl class="result" id="res"></dl>
+<div><p class="cap">Value per share by cost of equity and 2036 margin<span>Shaded cells are at or above the October price.</span></p><div class="scroll" id="s1"></div></div>
+<div class="scroll" id="tbl"></div></div></div></section><section><h2>How the two banks differ</h2><div class="scroll" id="cmp" style="margin-top:24px"></div></section>
+<section><h2>What I take from it</h2><div class="notes"><div><h3>Cheap deposits protect the margin</h3><p>A third of Frost’s deposits pay no interest, and it pays less than half of what Texas Capital pays on deposits overall. Customers who run payroll and treasury accounts through a bank rarely leave over price.</p></div><div><h3>The better company was not the better stock</h3><p>Over five years the two returned about the same. Frost started at a high multiple in 2021 and gave it back while earnings grew. Texas Capital started cheap and was re-rated.</p></div><div><h3>What would change my mind</h3><p>I would reconsider if deposit costs rose faster than at peers, if the efficiency ratio passed 63%, or if loan growth at the new branches fell below 15%.</p></div></div></section><section class="two"><div class="stack"><h2>Method</h2><ul class="plain"><li>The model values Frost at its opening book value plus 20 years of residual income.</li><li>Revenue growth fades to 3% by 2036. The margin moves in a straight line to the 2036 figure.</li><li>The margin adds back 20% of operating costs as investment in growth. That puts it about 12 points above the reported margin.</li><li>Cost of equity is 8.42%: a 5% risk-free rate, a beta of 0.81 and a 4.25% equity risk premium. The size and peer risk adjustments cancel out.</li><li>The method follows the residual income framework taught in the course. The web version matches my memo’s value table to within $1.</li></ul></div><div class="stack"><h2>Limits</h2><ul class="plain"><li>The result rests on a 1-point credit for Frost’s lower risk. Without it, cost of equity is 9.42% and my case is worth only $134.</li><li>Prices and forecasts are from October 9, 2026 and have not been updated.</li><li>The model has no value beyond year 20.</li></ul></div></section><section><h2>Sources</h2><ul class="plain small" style="margin-top:20px"><li>Student Managed Investment Fund (FIN 4326), Texas Tech University, fall 2026.</li><li><a href="https://finviz.com/news/375064/cullenfrost-reports-second-quarter-results">Cullen/Frost second quarter 2026 results</a> and <a href="https://www.fool.com/earnings/call-transcripts/2026/07/30/cullenfrost-cfr-q2-2026-earnings-call-transcript/">earnings call</a></li><li><a href="https://www.globenewswire.com/news-release/2026/07/22/3331705/25908/en/Texas-Capital-Bancshares-Inc-Announces-Second-Quarter-2026-Results.html">Texas Capital second quarter 2026 results</a></li></ul></section>
+<section><h2>Next undergraduate project</h2><p style="margin-top:12px;font-size:20px"><a href="smif-three-financials.html">Three bank stocks where I disagree with the market</a></p></section>
+</div>
+</main>
+<footer><div class="wrap small soft"><span>Brandon Murillo, Texas Tech University</span><span>Student work for education. Not investment advice.</span></div></footer>
+<script src="../assets/models.js"></script>
+<script src="../assets/ui.js"></script>
+<script>
+{
+const { $, usd, pct, num } = UI, M = Models, F = M.FROST;
+UI.inputs($("inputs"), [
+  { key: "margin", label: "Adjusted margin in 2036", min: 30, max: 50, step: 0.1, scale: 100, post: "%" },
+  { key: "ke", label: "Cost of equity", min: 7, max: 12, step: 0.05, scale: 100, post: "%" },
+  { key: "longGrowth", label: "Revenue growth in 2036", min: 0, max: 6, step: 0.1, scale: 100, post: "%" },
+], F, i => {
+  const v = M.frostRI(i);
+  UI.results($("res"), [["Value per share", usd(v.value, 0)], ["Share price, October 9", usd(F.price)], ["Value vs. price", pct(v.value / F.price - 1)], ["2036 margin the price implies", pct(M.frostImpliedMargin(i))]]);
+  const cols = [.376, .40, .42, .44, .464], rows = [.0792, .0842, .0892, .0942];
+  const near = (l, x) => l.reduce((a, b) => Math.abs(b - x) < Math.abs(a - x) ? b : a), nc = near(cols, i.margin), nr = near(rows, i.ke);
+  UI.sens($("s1"), { corner: "Cost of equity, by 2036 margin", cols, rows, colFmt: c => pct(c), rowFmt: c => pct(c, 2), f: (c, k) => M.frostRI({ ...i, margin: c, ke: k }).value, fmt: x => usd(x, 0), hit: x => x >= F.price, now: (c, k) => c === nc && k === nr });
+  const y = v.rows.filter((_, j) => j % 2 === 1);
+  UI.table($("tbl"), ["$ millions", ...y.map(r => r.year)], [["Revenue", y.map(r => num(r.revenue))], ["Adjusted pre-tax margin", y.map(r => pct(r.margin))], ["Adjusted earnings", y.map(r => num(r.earnings))], ["Charge for equity", y.map(r => num(-r.charge))], ["Residual income", y.map(r => num(r.ri)), true]]);
+});
+UI.table($("cmp"), ["Second quarter 2026", "Frost", "Texas Capital"], [["Return on equity", ["15.4%", "9.6%"]], ["Deposits that pay no interest", ["33%", "26%"]], ["Cost of all deposits", ["1.11% (June)", "2.40%"]], ["CET1 capital ratio", ["13.95%", "12.1%"]], ["Earnings per share", ["$2.70", "$1.83"]]]);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Options pricing lab</title>
+<meta name="claude:search" content="Interactive option pricing tool. The reader changes stock price, strike, volatility, rate and time, and sees American and European values, Greeks, a profit chart and a turnable 3D delta surface. White page with blue inputs. Also a Black-Scholes calculator or Greeks explorer.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Black-Scholes prices and Greeks, an American option tree and an interactive delta surface.">
+<meta property="og:title" content="Options pricing lab">
+<meta property="og:description" content="Black-Scholes prices and Greeks, an American option tree and an interactive delta surface.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a3be8'/%3E%3Cpath d='M8 23V15h4v8zm6 0V9h4v14zm6 0v-5h4v5z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top"><a href="../index.html">Brandon Murillo</a><nav aria-label="Main"><a href="../index.html#projects">Projects</a><a href="../undergraduate.html">Undergraduate Projects</a><a href="../index.html#about">About</a><a href="https://github.com/BmurRawls">GitHub</a></nav></header>
+<main id="main">
+<div class="wrap">
+<div class="lead"><h1>Early exercise is worth real money on American puts</h1><p>Most listed stock options can be exercised early, but the Black-Scholes formula assumes they cannot. This tool prices both and shows the gap.</p><div class="btns"><a class="btn line" href="../assets/models.js">View the code</a></div></div>
+<dl class="facts"><div><dd>$13.75</dd><dt>American put, one year, stock $100, strike $110</dt></div><div><dd>$12.66</dd><dt>the same put without early exercise</dt></div><div><dd>500</dd><dt>steps in the American option tree</dt></div></dl>
+<section id="model"><h2>The pricer</h2><p class="soft" style="margin-top:12px">Start with the put, then switch to a call with no dividend. The gap disappears.</p><div class="model"><form class="inputs" id="inputs" onsubmit="return false"></form><div class="out"><dl class="result" id="res"></dl>
+<figure><figcaption>Profit at expiry and value today<span>Per share, for a buyer who pays the American price.</span></figcaption><div id="pay" data-label="Line chart of option value today and profit at expiry against stock price"></div></figure>
+<figure><figcaption>Delta by strike and time to expiry<span>Drag sideways to turn it.</span></figcaption><canvas id="surf" height="380" role="img" aria-label="Three-dimensional surface of option delta by strike and time"></canvas></figure></div></div></section>
+<section><h2>What I take from it</h2><div class="notes"><div><h3>Puts reward early exercise</h3><p>A deep in-the-money put pays its strike sooner if exercised, and that cash earns interest. The higher the rate, the wider the gap.</p></div><div><h3>Calls usually do not</h3><p>Without a dividend, exercising a call early gives up time value for nothing. The tree gives the same price as Black-Scholes.</p></div><div><h3>Delta sharpens near expiry</h3><p>Close to expiry, delta jumps from near 0 to near 1 around the stock price. That steep edge is where hedging is hardest.</p></div></div></section><section class="two"><div class="stack"><h2>Method</h2><ul class="plain"><li>European prices and Greeks use the Black-Scholes-Merton formula with a dividend yield.</li><li>American prices use a 500-step Cox-Ross-Rubinstein tree that checks early exercise at every step.</li><li>Tests compare the Greeks with numerical derivatives and the tree with published benchmark prices.</li></ul></div><div class="stack"><h2>Limits</h2><ul class="plain"><li>Volatility and rates are constant. Real markets show a volatility smile.</li><li>Dividends are a continuous yield, not dated payments.</li><li>Greeks are for the European option.</li></ul></div></section><section><h2>Sources</h2><ul class="plain small" style="margin-top:20px"><li>Cox, Ross and Rubinstein, “Option Pricing: A Simplified Approach,” Journal of Financial Economics, 1979</li><li>Black and Scholes, “The Pricing of Options and Corporate Liabilities,” Journal of Political Economy, 1973</li></ul></section>
+<section><h2>Next project</h2><p style="margin-top:12px;font-size:20px"><a href="pioneer-nav.html">What was Pioneer worth?</a></p></section>
+</div>
+</main>
+<footer><div class="wrap small soft"><span>Brandon Murillo, Texas Tech University</span><span>Student work for education. Not investment advice.</span></div></footer>
+<script src="../assets/models.js"></script>
+<script src="../assets/ui.js"></script>
+<script>
+{
+const { $, usd, num } = UI, M = Models;
+let o = {}, am = 0, angle = -0.65;
+const cv = $("surf"), css = n => { const t = document.createElement("span"); t.style.color = `var(${n})`; document.body.append(t); const c = getComputedStyle(t).color; t.remove(); return c; };
+const surface = () => {
+  const W = cv.clientWidth, H = 380, dpr = devicePixelRatio || 1, g = cv.getContext("2d");
+  if (!W) return;
+  cv.width = W * dpr; cv.height = H * dpr; g.scale(dpr, dpr); g.font = "14px Inter, sans-serif";
+  const n = 26, put = o.type === "put", ca = Math.cos(angle), sa = Math.sin(angle), k = Math.min(W * .56, 330);
+  const P = (x, y, z) => { const X = x * ca - y * sa, Y = x * sa + y * ca; return [W / 2 + X * k, H * .57 + Y * k * .42 - (z - .5) * 190, Y]; };
+  const strike = i => o.S * (.6 + .8 * i / n), time = j => .04 + 1.46 * j / n;
+  const pts = []; for (let i = 0; i <= n; i++) { pts.push([]); for (let j = 0; j <= n; j++) { const d = Math.abs(M.bsm({ ...o, K: strike(i), T: time(j) }).delta); pts[i].push([...P(i / n - .5, j / n - .5, d), d]); } }
+  const quads = []; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const q = [pts[i][j], pts[i + 1][j], pts[i + 1][j + 1], pts[i][j + 1]]; quads.push([q.reduce((a, p) => a + p[2], 0), q]); }
+  quads.sort((a, b) => a[0] - b[0]);
+  const mark = css("--mark"), bg = css("--bg"), ink = css("--ink"), base = [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]].map(p => P(...p, 0));
+  g.strokeStyle = css("--line"); g.beginPath(); base.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.stroke();
+  for (const [, q] of quads) { const d = q.reduce((a, p) => a + p[3], 0) / 4; g.beginPath(); q.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fillStyle = bg; g.fill(); g.globalAlpha = .12 + .88 * d; g.fillStyle = mark; g.fill(); g.globalAlpha = .5; g.strokeStyle = bg; g.stroke(); g.globalAlpha = 1; }
+  g.fillStyle = ink; g.textAlign = "center";
+  const near = P(0, .62, 0)[1] > P(0, -.62, 0)[1] ? 1 : -1, a = P(0, .64 * near, 0), side = P(.5, 0, 0)[1] > P(-.5, 0, 0)[1] ? 1 : -1, b = P(.64 * side, 0, 0);
+  const edge = (p, t) => { const w = g.measureText(t).width / 2; const at = [t, Math.min(W - w, Math.max(w, p[0])), Math.min(H - 6, p[1] + 20)]; g.strokeStyle = bg; g.lineWidth = 5; g.lineJoin = "round"; g.strokeText(...at); g.fillText(...at); };
+  edge(a, `Strike, $${strike(0).toFixed(0)} to $${strike(n).toFixed(0)}`); edge(b, "Time, 2 weeks to 18 months");
+  g.textAlign = "left"; g.fillText(`Strongest blue: delta ${put ? "−1" : "1"}. Faintest: 0.`, 0, 16);
+};
+let drag = null;
+cv.addEventListener("pointerdown", e => { drag = e.clientX; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener("pointermove", e => { if (drag !== null) { angle -= (e.clientX - drag) * .008; drag = e.clientX; surface(); } });
+["pointerup", "pointercancel"].forEach(t => cv.addEventListener(t, () => { drag = null; }));
+new ResizeObserver(surface).observe(cv);
+document.fonts.ready.then(surface); // redraw labels once Inter has loaded
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", surface);
+const drawPay = UI.svg($("pay"), 300, (w, h) => {
+  const s = o.type === "put" ? -1 : 1, lo = o.S * .5, hi = o.S * 1.5, n = 60, xs = Array.from({ length: n + 1 }, (_, i) => lo + (hi - lo) * i / n);
+  const end = xs.map(S => Math.max(0, s * (S - o.K)) - am), now = xs.map(S => M.crr({ ...o, S }, 80) - am), top = Math.max(...end, ...now), bot = Math.min(-am, ...now) * 1.15;
+  const X = S => 46 + (S - lo) / (hi - lo) * (w - 56), Y = v => 14 + (top - v) / (top - bot) * (h - 50), path = v => v.map((p, i) => `${i ? "L" : "M"}${X(xs[i]).toFixed(1)},${Y(p).toFixed(1)}`).join("");
+  const at = s === 1 ? 50 : 10, bw = (w - 56) / n;
+  return `<line x1="46" x2="${w}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)"/><text class="s" x="38" y="${Y(0) + 5}" text-anchor="end">$0</text><text class="s" x="38" y="${Y(-am) + 5}" text-anchor="end">${usd(-am, 0)}</text>` +
+    [.5, .75, 1, 1.25, 1.5].map(m => `<text class="s" x="${X(o.S * m)}" y="${h - 6}" text-anchor="${m === 1.5 ? "end" : "middle"}">$${num(o.S * m)}</text>`).join("") +
+    `<path d="${path(end)}" fill="none" stroke="var(--mute)" stroke-width="2.5"/><path d="${path(now)}" fill="none" stroke="var(--mark)" stroke-width="2.5"/>` +
+    `<g transform="translate(${s === 1 ? 60 : w - 130},20)"><rect width="16" height="4" y="-6" fill="var(--mark)"/><text x="22">Today</text><rect width="16" height="4" y="14" fill="var(--mute)"/><text x="22" y="20">At expiry</text></g>` +
+    xs.map((S, i) => `<rect data-tip="Stock ${usd(S, 0)}: ${usd(now[i])} today, ${usd(end[i])} at expiry" x="${X(S) - bw / 2}" y="0" width="${bw}" height="${h - 24}" fill="transparent"/>`).join("");
+});
+UI.inputs($("inputs"), [
+  { key: "type", label: "Type", options: [["put", "Put"], ["call", "Call"]] },
+  { key: "S", label: "Stock price", min: 20, max: 300, step: 1, pre: "$" },
+  { key: "K", label: "Strike", min: 20, max: 300, step: 1, pre: "$" },
+  { key: "T", label: "Years to expiry", min: 0.05, max: 3, step: 0.05 },
+  { key: "vol", label: "Volatility", min: 5, max: 100, step: 1, scale: 100, post: "%" },
+  { key: "r", label: "Interest rate", min: 0, max: 12, step: 0.25, scale: 100, post: "%" },
+  { key: "q", label: "Dividend yield", min: 0, max: 10, step: 0.25, scale: 100, post: "%" },
+], { type: "put", S: 100, K: 110, T: 1, vol: .25, r: .05, q: 0 }, i => {
+  o = i; am = M.crr(i); const e = M.bsm(i);
+  UI.results($("res"), [["American price", usd(am)], ["European price", usd(e.price)], ["Early exercise adds", usd(Math.max(0, am - e.price))], ["Delta", num(e.delta, 3)], ["Gamma", num(e.gamma, 4)], ["Vega, per point", num(e.vega, 3)], ["Theta, per day", num(e.theta, 3)], ["Rho, per point", num(e.rho, 3)]]);
+  drawPay(); surface();
+});
+}
+</script>
+</body>
+</html>

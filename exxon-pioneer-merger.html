@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ExxonMobil Pioneer merger model</title>
+<meta name="claude:search" content="Interactive accretion and dilution model of a large all-stock oil merger. The reader changes premium, stock mix and synergies and sees earnings per share, breakeven synergies, a sensitivity table and deal comparisons. White page with blue inputs. Also a merger model or M&A calculator.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Accretion and dilution model of ExxonMobil’s all-stock purchase of Pioneer, with synergies, purchase accounting and Permian deal comparisons.">
+<meta property="og:title" content="ExxonMobil Pioneer merger model">
+<meta property="og:description" content="Accretion and dilution model of ExxonMobil’s all-stock purchase of Pioneer, with synergies, purchase accounting and Permian deal comparisons.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a3be8'/%3E%3Cpath d='M8 23V15h4v8zm6 0V9h4v14zm6 0v-5h4v5z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top"><a href="../index.html">Brandon Murillo</a><nav aria-label="Main"><a href="../index.html#projects">Projects</a><a href="../undergraduate.html">Undergraduate Projects</a><a href="../index.html#about">About</a><a href="https://github.com/BmurRawls">GitHub</a></nav></header>
+<main id="main">
+<div class="wrap">
+<div class="lead"><h1>ExxonMobil needed about $400 million of synergies to break even</h1><p>On 2023 earnings, ExxonMobil paid 12.2 times earnings for Pioneer with stock trading at 11.4 times. That makes the deal slightly dilutive before synergies and slightly accretive once the first $1 billion arrives.</p><div class="btns"><a class="btn" href="../models/exxonmobil-pioneer-merger-model.xlsx" download>Download the Excel model</a><a class="btn line" href="../assets/models.js">View the code</a></div></div>
+<dl class="facts"><div><dd>+1.1%</dd><dt>EPS accretion with $1.0bn of synergies</dt></div><div><dd>(0.7%)</dd><dt>before any synergies</dt></div><div><dd>$399mm</dd><dt>pre-tax synergies to break even</dt></div><div><dd>(3.1%)</dd><dt>after writing up Pioneer’s assets</dt></div></dl>
+<section id="model"><h2>The model</h2><p class="soft" style="margin-top:12px">The base case is the announced deal on 2023 reported earnings.</p><div class="model"><form class="inputs" id="inputs" onsubmit="return false"></form><div class="out"><dl class="result" id="res"></dl>
+<figure><figcaption>What changes ExxonMobil’s EPS</figcaption><div id="fall" data-label="Waterfall chart of the change in earnings per share"></div></figure>
+<div><p class="cap">Accretion by premium and synergies<span>Shaded cells add to EPS. The outlined cell is closest to your inputs.</span></p><div class="scroll" id="s1"></div></div></div></div></section><section><h2>How it compares with other Permian-era deals</h2><p class="soft" style="margin-top:12px">Enterprise value per flowing barrel shows how much a buyer paid beyond current output. Hess is highest because of undeveloped oil in Guyana.</p><div class="two" style="margin-top:28px"><figure><figcaption>Enterprise value per boe/d of production, $ thousand</figcaption><div id="deals"></div></figure><div class="scroll" id="dtable"></div></div></section>
+<section><h2>What I take from it</h2><div class="notes"><div><h3>“Accretive” depends on the accounting</h3><p>ExxonMobil said the deal would be accretive right away. My model agrees with synergies, but only before the asset write-up. Spreading a $47 billion write-up over 20 years turns 1.1% accretion into 3.1% dilution.</p></div><div><h3>Paying in stock kept the hurdle low</h3><p>The two P/E ratios were close, so issuing 546 million shares cost ExxonMobil little in EPS. Pioneer holders got 11.9% of the company and brought 11.3% of its earnings.</p></div><div><h3>EPS is the wrong place to stop</h3><p>A 1% change in EPS says little about value here. The better test is what the acreage is worth, which is why I built the <a href="pioneer-nav.html">NAV model</a>.</p></div></div></section><section class="two"><div class="stack"><h2>Method</h2><ul class="plain"><li>Offer price, shares and enterprise value come from the announced terms: 2.3234 ExxonMobil shares for each Pioneer share.</li><li>ExxonMobil earnings exclude identified items. Pioneer earnings are as reported.</li><li>The price above book value is treated as an asset write-up, grossed up for deferred tax and depreciated straight-line.</li><li>Any cash part of the price is assumed to be funded with new debt.</li></ul></div><div class="stack"><h2>Limits</h2><ul class="plain"><li>The model uses one historical year. Management’s statement was about future earnings.</li><li>The tax rate (23%), debt cost (5.5%) and 20-year life are my assumptions.</li><li>Deal fees and one-time integration costs are left out.</li><li>Production figures in the comparison are from different quarters, and Endeavor’s is the difference between two reported totals.</li></ul></div></section><section><h2>Sources</h2><ul class="plain small" style="margin-top:20px"><li><a href="https://corporate.exxonmobil.com/news/news-releases/2023/1011_ExxonMobil-announces-merger-with-Pioneer-Natural-Resources-in-an-all-stock-transaction">Merger announcement, October 11, 2023</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/34088/000003408824000007/f8k4q23991.htm">ExxonMobil Q4 2023 results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1038357/000103835724000019/earningsreleaseex20231231.htm">Pioneer Q4 2023 results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/34088/000095010323014894/dp201384_425-tresco.htm">Deal call transcript</a>: synergy guidance and the accretion statement</li><li><a href="https://corporate.exxonmobil.com/news/news-releases/2024/0802_exxonmobil-announces-second-quarter-2024-results">ExxonMobil Q2 2024 results</a>: 545 million shares issued at closing</li><li>Comparable deals: <a href="https://www.businesswire.com/news/home/20231023757132/en/Chevron-Announces-Agreement-to-Acquire-Hess/">Chevron / Hess</a>, <a href="https://www.businesswire.com/news/home/20231025363556/en">Hess production</a>, <a href="https://www.oxy.com/news/news-releases/occidental-to-acquire-crownrock-strengthening-its-u.s.-onshore-portfolio-with-premier-permian-basin-assets">Occidental / CrownRock</a>, <a href="https://hartenergy.com/node/210384">Diamondback / Endeavor</a>, <a href="https://www.conocophillips.com/news-media/story/conocophillips-to-acquire-marathon-oil-corporation-in-all-stock-transaction-provides-shareholder-distribution-update/">ConocoPhillips / Marathon Oil</a>, <a href="https://www.prnewswire.com/news-releases/marathon-oil-reports-first-quarter-2024-results-302133561.html">Marathon production</a>, <a href="https://www.businesswire.com/news/home/20231102470945/en">Pioneer Q3 2023 production</a></li></ul></section>
+<section><h2>Next project</h2><p style="margin-top:12px;font-size:20px"><a href="bank-residual-income.html">Citigroup is priced as if its returns stop improving</a></p></section>
+</div>
+</main>
+<footer><div class="wrap small soft"><span>Brandon Murillo, Texas Tech University</span><span>Student work for education. Not investment advice.</span></div></footer>
+<script src="../assets/models.js"></script>
+<script src="../assets/ui.js"></script>
+<script>
+{
+const { $, num, usd, pct, bn, x } = UI, M = Models;
+let steps = [];
+const draw = UI.waterfall($("fall"), () => steps, 300, v => usd(v));
+const near = (list, v) => list.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a);
+UI.inputs($("inputs"), [
+  { key: "premium", label: "Premium paid", min: 0, max: 60, step: 1, scale: 100, post: "%" },
+  { key: "pctStock", label: "Share paid in stock", min: 0, max: 100, step: 5, scale: 100, post: "%" },
+  { key: "synergies", label: "Pre-tax synergies, $mm", min: 0, max: 5000, step: 100, pre: "$" },
+  { key: "debtRate", label: "Rate on new debt", min: 2, max: 10, step: 0.25, scale: 100, post: "%" },
+  { key: "taxRate", label: "Tax rate", min: 15, max: 35, step: 1, scale: 100, post: "%" },
+  { key: "stepUpLife", label: "Write-up life, years", min: 8, max: 40, step: 1 },
+  { key: "includeStepUp", label: "Include asset write-up", check: true },
+], M.XOM_PXD, i => {
+  const r = M.merger(i), t = 1 - i.taxRate;
+  UI.results($("res"), [["Accretion or (dilution)", pct(r.accretion)], ["Combined EPS", usd(r.pfEPS)], ["Offer per share", usd(r.offerPrice)], ["Synergies to break even", "$" + num(r.breakevenSynergies) + "mm"], ["P/E paid, against own P/E", x(r.dealPE) + " / " + x(r.acqPE)], ["Pioneer holders own", pct(r.ownershipTarget)]]);
+  const before = (i.acqNI + i.tgtNI) / r.pfShares, per = v => v * t / r.pfShares;
+  steps = [["Pioneer, net|of new shares", before - r.standaloneEPS], ["Synergies|", per(i.synergies)], ...(r.interest > 0 ? [["New|interest", -per(r.interest)]] : []), ...(i.includeStepUp ? [["Asset|write-up", -per(r.extraDDA)]] : []), ["Change|in EPS", r.pfEPS - r.standaloneEPS, true]];
+  draw();
+  const cols = [0, .1, .18, .25, .35], rows = [0, 1000, 2000, 3000, 4000], nc = near(cols, i.premium), nr = near(rows, i.synergies);
+  UI.sens($("s1"), { corner: "Synergies, by premium", cols, rows, colFmt: v => (v * 100).toFixed(0) + "%", rowFmt: v => "$" + num(v) + "mm", f: (c, s) => M.merger({ ...i, premium: c, synergies: s }).accretion, fmt: v => pct(v), hit: v => v > 0, now: (c, s) => c === nc && s === nr });
+});
+const deals = [["Chevron / Hess", "Oct 2023", 60, 395], ["ExxonMobil / Pioneer", "Oct 2023", 64.5, 721], ["Diamondback / Endeavor", "Feb 2024", 26, 353], ["Occidental / CrownRock", "Dec 2023", 12, 170], ["ConocoPhillips / Marathon", "May 2024", 22.5, 371]].map(d => [...d, d[2] / d[3] * 1000]).sort((a, b) => b[4] - a[4]);
+UI.bars($("deals"), deals.map(d => [d[0], d[4], "$" + d[4].toFixed(0), d[0].includes("Pioneer")]));
+UI.table($("dtable"), ["Deal", "Announced", "Value, $bn", "Output, mboe/d"], deals.map(d => [d[0], [d[1], d[2].toFixed(1), d[3]]]));
+}
+</script>
+</body>
+</html>

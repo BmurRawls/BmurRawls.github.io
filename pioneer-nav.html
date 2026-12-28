@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pioneer NAV model</title>
+<meta name="claude:search" content="Interactive oil and gas net asset value model of a Permian producer. The reader changes oil prices, discount rate and drilling inventory and sees value per share, a production chart and sensitivity tables. White page with blue inputs. Also an E&P NAV, reserves valuation or decline curve model.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Net asset value of Pioneer Natural Resources: decline curves, drilling plan and oil price sensitivity, compared with the price ExxonMobil paid.">
+<meta property="og:title" content="Pioneer NAV model">
+<meta property="og:description" content="Net asset value of Pioneer Natural Resources: decline curves, drilling plan and oil price sensitivity, compared with the price ExxonMobil paid.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a3be8'/%3E%3Cpath d='M8 23V15h4v8zm6 0V9h4v14zm6 0v-5h4v5z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top"><a href="../index.html">Brandon Murillo</a><nav aria-label="Main"><a href="../index.html#projects">Projects</a><a href="../undergraduate.html">Undergraduate Projects</a><a href="../index.html#about">About</a><a href="https://github.com/BmurRawls">GitHub</a></nav></header>
+<main id="main">
+<div class="wrap">
+<div class="lead"><h1>Pioneer’s wells were worth about what ExxonMobil paid</h1><p>I valued Pioneer Natural Resources well by well: the oil already flowing, then the locations still to be drilled. The result is $247 a share. ExxonMobil agreed to pay $253 in October 2023.</p><div class="btns"><a class="btn" href="../models/pioneer-nav-model.xlsx" download>Download the Excel model</a><a class="btn line" href="../assets/models.js">View the code</a></div></div>
+<dl class="facts"><div><dd>$247</dd><dt>NAV per share at a 10% discount rate</dt></div><div><dd>$253</dd><dt>ExxonMobil’s offer per share</dt></div><div><dd>56%</dd><dt>of well value comes from wells not yet drilled</dt></div><div><dd>$69</dd><dt>flat oil price at which NAV equals the offer</dt></div></dl>
+<section id="model"><h2>The model</h2><p class="soft" style="margin-top:12px">The base case uses the futures strip and spending plan in the merger proxy through 2028.</p><div class="model"><form class="inputs" id="inputs" onsubmit="return false"></form><div class="out"><dl class="result" id="res"></dl>
+<figure><figcaption>Production, thousand boe per day<span>Dots show management’s own forecast for 2024 to 2028.</span></figcaption><div id="prod" data-label="Bar chart of yearly production from existing and new wells"></div></figure>
+<div><p class="cap">NAV per share<span>Shaded cells are at or above the $253 offer. The outlined cell is closest to your inputs.</span></p><div class="scroll" id="s1"></div></div>
+<div><p class="cap">Where the value comes from</p><div id="parts"></div></div></div></div></section><section><h2>Forecast</h2><div class="scroll" id="tbl" style="margin-top:20px"></div></section>
+<section><h2>What I take from it</h2><div class="notes"><div><h3>The price was full, not reckless</h3><p>NAV sits $6 below the offer. Goldman Sachs, advising Pioneer, published a discounted cash flow range of $207 to $262 a share in the merger proxy, so my number falls inside it.</p></div><div><h3>ExxonMobil bought inventory</h3><p>Wells already producing cover less than half of the enterprise value paid. The case for the deal rests on two decades of drilling and on drilling it more cheaply than Pioneer could alone.</p></div><div><h3>Oil does most of the work</h3><p>Each $5 change in the oil price after 2028 moves NAV by about $23 a share. That is nearly four times the gap between my NAV and the offer.</p></div></div></section><section class="two"><div class="stack"><h2>Method</h2><ul class="plain"><li>Existing wells follow an Arps hyperbolic decline. I solve for the decline rate so that 40 years of output equals the 2,227 million boe of developed reserves in the 10-K.</li><li>New wells use one average well, fitted so that total production stays within 1% of management’s forecast each year. Wells drilled after ten years recover 75% as much.</li><li>Prices are the October 2, 2023 strip, then flat. Realized prices, operating costs and production taxes are 2023 actuals.</li><li>Cash flows are taxed at 22% and discounted at 10% from mid-year. Net debt of $4.6 billion comes off at the end.</li><li>As a check, existing wells are worth $28.5 billion here. The SEC standardized measure for proved reserves was $27.5 billion.</li></ul></div><div class="stack"><h2>Limits</h2><ul class="plain"><li>Inventory life, cost per well and the quality step-down are my assumptions. The company does not report them in this form.</li><li>Drilling spend is deducted for tax when spent, which is slightly generous.</li><li>Closing and abandonment costs (about $1.0 billion before discounting) are left out.</li><li>EBITDAX runs 2% to 7% above management’s forecast.</li></ul></div></section><section><h2>Sources</h2><ul class="plain small" style="margin-top:20px"><li><a href="https://www.sec.gov/Archives/edgar/data/1038357/000103835724000020/pxd-20231231.htm">Pioneer 2023 Form 10-K</a>: reserves and standardized measure</li><li><a href="https://www.sec.gov/Archives/edgar/data/1038357/000103835724000019/earningsreleaseex20231231.htm">Pioneer Q4 2023 results</a>: volumes, realized prices, unit costs, debt</li><li><a href="https://www.sec.gov/Archives/edgar/data/34088/000119312523281591/d558467ds4.htm">ExxonMobil Form S-4</a>: strip prices, management forecast and the Goldman Sachs analysis</li><li><a href="https://corporate.exxonmobil.com/news/news-releases/2023/1011_ExxonMobil-announces-merger-with-Pioneer-Natural-Resources-in-an-all-stock-transaction">Merger announcement, October 11, 2023</a></li></ul></section>
+<section><h2>Next project</h2><p style="margin-top:12px;font-size:20px"><a href="exxon-pioneer-merger.html">Did the deal add to ExxonMobil’s earnings?</a></p></section>
+</div>
+</main>
+<footer><div class="wrap small soft"><span>Brandon Murillo, Texas Tech University</span><span>Student work for education. Not investment advice.</span></div></footer>
+<script src="../assets/models.js"></script>
+<script src="../assets/ui.js"></script>
+<script>
+{
+const { $, num, usd, bn } = UI, M = Models, base = M.PXD_NAV, plan = [772, 827, 884, 949, 1022];
+let cur = M.nav(base);
+const drawProd = UI.svg($("prod"), 300, (w, h) => {
+  const r = cur.rows, top = Math.max(1100, ...r.map(d => d.rate)) * 1.05, L = 44, B = h - 26, y = v => B - v / top * (B - 30), bw = (w - L) / r.length;
+  let s = [0, 400, 800].map(v => `<line x1="${L}" x2="${w}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text class="s" x="${L - 8}" y="${y(v) + 5}" text-anchor="end">${v}</text>`).join("");
+  s += r.map((d, i) => { const X = L + i * bw + 1, W = Math.max(1, bw - 2); return `<g data-tip="${d.year}: ${num(d.pdpRate)} existing, ${num(d.rate - d.pdpRate)} new"><rect x="${L + i * bw}" y="0" width="${bw}" height="${B}" fill="transparent"/><rect x="${X}" y="${y(d.pdpRate)}" width="${W}" height="${B - y(d.pdpRate)}" fill="var(--mute)"/><rect x="${X}" y="${y(d.rate)}" width="${W}" height="${Math.max(0, y(d.pdpRate) - y(d.rate) - 1)}" fill="var(--mark)"/></g>`; }).join("");
+  s += plan.map((v, i) => `<circle cx="${L + (i + .5) * bw}" cy="${y(v)}" r="4" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>`).join("");
+  s += [0, 10, 20, 30, 39].map(i => `<text class="s" x="${L + (i + .5) * bw}" y="${h - 6}" text-anchor="${i === 39 ? "end" : "middle"}">${r[i].year}</text>`).join("");
+  return s + `<g font-size="14"><rect x="${w - 132}" y="4" width="12" height="12" fill="var(--mark)"/><text x="${w - 114}" y="15">New wells</text><rect x="${w - 132}" y="24" width="12" height="12" fill="var(--mute)"/><text x="${w - 114}" y="35">Existing wells</text></g>`;
+});
+const near = (list, v) => list.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a);
+UI.inputs($("inputs"), [
+  { key: "longWTI", label: "Oil from 2029, $/bbl", min: 40, max: 100, step: 1, pre: "$" },
+  { key: "wtiShift", label: "Change to 2024–2028 strip", min: -30, max: 30, step: 1, pre: "$" },
+  { key: "discount", label: "Discount rate", min: 6, max: 15, step: 0.5, scale: 100, post: "%" },
+  { key: "inventoryYears", label: "Years of drilling left", min: 0, max: 25, step: 1 },
+  { key: "tier2Factor", label: "Quality of wells after year 10", min: 40, max: 100, step: 5, scale: 100, post: "%" },
+  { key: "wellCost", label: "Cost per well, $mm", min: 6, max: 13, step: 0.1, pre: "$" },
+  { key: "opex", label: "Production cost, $/boe", min: 5, max: 14, step: 0.1, pre: "$" },
+], { ...base, wtiShift: 0 }, i => {
+  cur = M.nav(i);
+  UI.results($("res"), [["NAV per share", usd(cur.perShare, 0)], ["Offer / NAV", (253 / cur.perShare).toFixed(2) + "x"], ["Enterprise value", bn(cur.ev)], ["Recovery per new well", cur.wellEUR.toFixed(2) + " mmboe"], ["Flat oil price that supports $253", usd(M.navBreakevenWTI(i, 253), 0)]]);
+  drawProd();
+  const cols = [45, 55, 65, 75, 85], rows = [.08, .09, .10, .11, .12], nc = near(cols, i.longWTI), nr = near(rows, i.discount);
+  UI.sens($("s1"), { corner: "Discount rate, by oil from 2029", cols, rows, colFmt: v => "$" + v, rowFmt: v => (v * 100).toFixed(0) + "%", f: (c, r) => M.nav({ ...i, longWTI: c, discount: r }).perShare, fmt: v => usd(v, 0), hit: v => v >= 253, now: (c, r) => c === nc && r === nr });
+  UI.bars($("parts"), [["Existing wells", cur.pvPDP, bn(cur.pvPDP)], ["Undrilled locations", cur.pvNew, bn(cur.pvNew), true], ["Overhead", cur.pvGNA, bn(-cur.pvGNA)], ["Net debt", i.netDebt, bn(-i.netDebt)]]);
+  const y = cur.rows.slice(0, 7);
+  UI.table($("tbl"), ["US$ millions", ...y.map(r => r.year)], [["WTI oil, $/bbl", y.map(r => usd(r.wti))], ["Production, thousand boe/d", y.map(r => num(r.rate))], ["Revenue less production costs, $/boe", y.map(r => usd(r.margin))], ["EBITDAX", y.map(r => num(r.ebitdax))], ["Capital spending", y.map(r => num(-r.capex))], ["After-tax cash flow", y.map(r => num(r.fcf)), true]]);
+});
+}
+</script>
+</body>
+</html>
